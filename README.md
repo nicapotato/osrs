@@ -8,6 +8,7 @@ Static Old School RuneScape tools. GitHub Pages serves the repo root.
 |------|-------------|
 | `/` | Landing page |
 | `/sotetseg/` | Maze trainer (`index.html`, `sotetseg.js`, `style.css`) |
+| `/fractured-archives/` | The Fractured Archive (`index.html`, `style.css`, `tfa-logo.png`) |
 | `/mmg/` | Money maker rankings, calculator, and character lookup (Vite build) |
 | `/mmg/c` | Character page (Wise Old Man) |
 | `/quests/` | Quest / skill dependency graph |

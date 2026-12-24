@@ -11,8 +11,8 @@ OSRS_WIKI_IMAGES := https://oldschool.runescape.wiki/images
 OSRS_SKILL_NAMES := Agility Attack Construction Cooking Crafting Defence Farming Firemaking Fishing Fletching Herblore Hitpoints Hunter Magic Mining Prayer Ranged Runecraft Slayer Smithing Strength Thieving Woodcutting
 
 help: ## Show targets
-	@echo "osrs — GitHub Pages (HTML landing + sotetseg; Vite app in mmg/)"
-	@echo "  make serve-pages        landing + sotetseg at http://127.0.0.1:$(PAGES_PORT)/"
+	@echo "osrs — GitHub Pages (HTML landing + sotetseg + fractured archive; Vite app in mmg/)"
+	@echo "  make serve-pages        landing + static pages at http://127.0.0.1:$(PAGES_PORT)/"
 	@echo "  make serve-sote         same static server (prints sotetseg URL)"
 	@echo "  make serve-vite         Vite app at http://127.0.0.1:$(VITE_PORT)/ (mmg + quests + skills)"
 	@echo "  make serve              alias for serve-pages"
@@ -32,6 +32,7 @@ help: ## Show targets
 	@echo ""
 	@echo "  http://127.0.0.1:$(PAGES_PORT)/                 landing"
 	@echo "  http://127.0.0.1:$(PAGES_PORT)/sotetseg/        sotetseg maze trainer"
+	@echo "  http://127.0.0.1:$(PAGES_PORT)/fractured-archives/  The Fractured Archive"
 	@echo "  http://127.0.0.1:$(VITE_PORT)/mmg               money makers (Vite)"
 	@echo "  http://127.0.0.1:$(VITE_PORT)/quests            quest graph (Vite)"
 	@echo "  http://127.0.0.1:$(VITE_PORT)/quests/network    quest network (Vite)"
@@ -88,6 +89,7 @@ serve-pages: ## Landing + sotetseg (static HTML at repo root)
 	@echo "Static pages on http://127.0.0.1:$(PAGES_PORT)/"
 	@echo "  landing:  http://127.0.0.1:$(PAGES_PORT)/"
 	@echo "  sotetseg: http://127.0.0.1:$(PAGES_PORT)/sotetseg/"
+	@echo "  archive:  http://127.0.0.1:$(PAGES_PORT)/fractured-archives/"
 	@echo "  mmg:      http://127.0.0.1:$(PAGES_PORT)/mmg/     (after make build)"
 	@echo "  quests:   http://127.0.0.1:$(PAGES_PORT)/quests/  (after make build)"
 	@echo "  network:  http://127.0.0.1:$(PAGES_PORT)/quests/network/  (after make build)"

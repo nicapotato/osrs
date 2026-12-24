@@ -1,0 +1,60 @@
+.tfa {
+	justify-content: flex-start;
+}
+
+.tfa__top {
+	display: flex;
+	justify-content: flex-end;
+	width: 100%;
+	margin-bottom: 0.5rem;
+}
+
+.tfa__text-btn {
+	color: var(--osrs-yellow);
+	font-size: 0.42rem;
+	line-height: 1.8;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	text-shadow: 2px 2px 0 var(--osrs-ink);
+}
+
+.tfa__text-btn:hover,
+.tfa__text-btn:focus-visible {
+	filter: brightness(1.12);
+	outline: none;
+}
+
+.tfa__logo {
+	width: min(100%, 42rem);
+	margin-bottom: 1.25rem;
+}
+
+.stone-panel {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 11.5rem;
+	padding: 1.35rem 1.1rem 1.2rem;
+	text-align: center;
+	background-color: #2a2118;
+	background-image:
+		linear-gradient(180deg, rgba(255, 230, 180, 0.08), transparent 40%, rgba(0, 0, 0, 0.45)),
+		url("../public/stone-button.jpg");
+	background-size: auto, cover;
+	background-position: center;
+	border-style: solid;
+	border-width: 4px;
+	border-color: var(--osrs-stone-light) var(--osrs-stone-dark) var(--osrs-stone-dark) var(--osrs-stone-light);
+	box-shadow:
+		4px 4px 0 #000,
+		inset 0 0 0 2px #1a140e;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+@media (max-width: 720px) {
+	.stone-panel {
+		min-height: 9.5rem;
+	}
+}
