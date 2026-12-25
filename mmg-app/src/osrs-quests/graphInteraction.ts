@@ -74,6 +74,7 @@ export function attachQuestGraphZoom(
   svg: SVGSVGElement,
   scaleExtent: [number, number],
   resetIdentity: boolean,
+  initial?: { x?: number; y?: number; k?: number },
 ): () => void {
   const selection = select(svg);
   const zoomLayer = selection.select<SVGGElement>("g.osrs-quest__zoom");
@@ -95,7 +96,10 @@ export function attachQuestGraphZoom(
   selection.call(behavior);
   selection.on("dblclick.zoom", null);
   if (resetIdentity) {
-    selection.call(behavior.transform, zoomIdentity);
+    const start = initial
+      ? zoomIdentity.translate(initial.x ?? 0, initial.y ?? 0).scale(initial.k ?? 1)
+      : zoomIdentity;
+    selection.call(behavior.transform, start);
   }
   return () => {
     selection.on(".zoom", null);

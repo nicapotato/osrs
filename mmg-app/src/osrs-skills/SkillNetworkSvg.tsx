@@ -19,16 +19,17 @@ import {
 import { skillIconUrl } from "../osrs-mmg/skillIconUrl";
 import { attachQuestGraphZoom } from "../osrs-quests/graphInteraction";
 import { SkillNodeMark } from "./SkillNodeMark";
-import { networkNodeSize, skillNetworkSubgraph } from "./layoutNetwork";
+import { layeredForcePositions, networkNodeSize, skillChipLevel, skillNetworkSubgraph } from "./layoutNetwork";
 import type { LaidOutSkillNode } from "./layoutTimeline";
 import { skillColor } from "./skillColors";
 import type { SkillFilters } from "./skillFilters";
 import type { SkillGraph, SkillGraphEdge, SkillGraphNode, SkillPlayerStatus } from "./types";
 
-const VIEW_W = 2400;
-const VIEW_H = 1800;
+const VIEW_W = 1400;
+const VIEW_H = 980;
+const VIEW_PAD = 48;
 
-type SimNode = SkillGraphNode & SimulationNodeDatum & { width: number; height: number };
+type SimNode = SkillGraphNode & SimulationNodeDatum & { width: number; height: number; rowY: number; slotX: number };
 type SimLink = SimulationLinkDatum<SimNode> & { edge: SkillGraphEdge };
 
 type Props = {
@@ -46,16 +47,6 @@ type Props = {
 function asSimNode(node: SimLink["source"] | SimLink["target"]): SimNode {
   if (typeof node === "object" && node && "id" in node) return node as SimNode;
   throw new Error("skill network: link endpoint not resolved");
-}
-
-function pullGroup(members: SimNode[], strength: number, alpha: number) {
-  if (members.length < 2) return;
-  const cx = members.reduce((sum, node) => sum + (node.x ?? 0), 0) / members.length;
-  const cy = members.reduce((sum, node) => sum + (node.y ?? 0), 0) / members.length;
-  for (const node of members) {
-    node.vx = (node.vx ?? 0) + (cx - (node.x ?? 0)) * strength * alpha;
-    node.vy = (node.vy ?? 0) + (cy - (node.y ?? 0)) * strength * alpha;
-  }
 }
 
 function hullPath(members: SimNode[], pad: number): string | null {
@@ -136,16 +127,19 @@ export function SkillNetworkSvg({
 
   useEffect(() => {
     const previous = new Map(nodesRef.current.map((node) => [node.id, node]));
-    const nodes: SimNode[] = subgraph.nodes.map((node, index) => {
+    const seeds = layeredForcePositions(subgraph.nodes, VIEW_W, VIEW_H);
+    const nodes: SimNode[] = subgraph.nodes.map((node) => {
       const size = networkNodeSize(node);
       const kept = previous.get(node.id);
-      const angle = (index / Math.max(1, subgraph.nodes.length)) * Math.PI * 2;
+      const seed = seeds.get(node.id) ?? { x: VIEW_W / 2, y: VIEW_H / 2 };
       return {
         ...node,
         width: size.width,
         height: size.height,
-        x: kept?.x ?? VIEW_W / 2 + Math.cos(angle) * 320,
-        y: kept?.y ?? VIEW_H / 2 + Math.sin(angle) * 240,
+        rowY: seed.y,
+        slotX: seed.x,
+        x: kept?.x ?? seed.x,
+        y: kept?.y ?? seed.y,
         vx: kept?.vx ?? 0,
         vy: kept?.vy ?? 0,
       };
@@ -168,29 +162,22 @@ export function SkillNetworkSvg({
           .distance((link) => (link.edge.relationship_type === "feeds" ? 110 : 170))
           .strength((link) => (link.edge.relationship_type === "feeds" ? 0.45 : 0.12)),
       )
-      .force("charge", forceManyBody<SimNode>().strength(-140).distanceMax(720))
-      .force("collide", forceCollide<SimNode>().radius((node) => Math.max(node.width, node.height) * 0.42 + 6))
-      .force("center", forceCenter(VIEW_W / 2, VIEW_H / 2).strength(0.07))
-      .force("skillParkX", forceX<SimNode>(VIEW_W * 0.5).strength((node) => (node.category === "skill" ? 0.04 : 0)))
-      .force("skillParkY", forceY<SimNode>(VIEW_H * 0.5).strength((node) => (node.category === "skill" ? 0.04 : 0)))
-      .force("cluster", (alpha: number) => {
-        const groups = new Map<string, SimNode[]>();
-        for (const node of nodesRef.current) {
-          const key = node.category === "skill" ? "skill-hubs" : node.primary_skill ?? "other";
-          const bucket = groups.get(key) ?? [];
-          bucket.push(node);
-          groups.set(key, bucket);
-        }
-        for (const [key, members] of groups) {
-          pullGroup(members, key === "skill-hubs" ? 0.22 : 0.08, alpha);
-        }
-      })
-      .velocityDecay(0.32)
-      .alpha(1)
-      .alphaDecay(0.02);
+      .force("charge", forceManyBody<SimNode>().strength(-40).distanceMax(220))
+      .force("collide", forceCollide<SimNode>().radius((node) => Math.max(node.width, node.height) * 0.55 + 8))
+      .force("center", forceCenter(VIEW_W / 2, VIEW_H / 2).strength(0.02))
+      .force("rowY", forceY<SimNode>((node) => node.rowY).strength(0.85))
+      .force("slotX", forceX<SimNode>((node) => node.slotX).strength(0.18))
+      .velocityDecay(0.42)
+      .alpha(0.7)
+      .alphaDecay(0.08)
+      .alphaMin(0.02);
 
     let raf = 0;
     simulation.on("tick", () => {
+      for (const node of nodesRef.current) {
+        if (node.x != null) node.x = Math.min(VIEW_W - VIEW_PAD, Math.max(VIEW_PAD, node.x));
+        if (node.y != null) node.y = Math.min(VIEW_H - VIEW_PAD, Math.max(VIEW_PAD, node.y));
+      }
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
@@ -247,7 +234,7 @@ export function SkillNetworkSvg({
     const world = clientToWorld(svg, zoomLayer, event.clientX, event.clientY);
     node.fx = world.x;
     node.fy = world.y;
-    simRef.current?.alphaTarget(0.28).restart();
+    simRef.current?.alphaTarget(0.18).restart();
   }
 
   function endDrag(node: SimNode, event: ReactPointerEvent<SVGGElement>) {
@@ -256,7 +243,7 @@ export function SkillNetworkSvg({
     if (!drag || drag.id !== node.id) return;
     node.fx = null;
     node.fy = null;
-    simRef.current?.alphaTarget(0);
+    simRef.current?.alphaTarget(0).alpha(0.3).restart();
     if (!drag.moved) onNodeClick(node.id);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -313,13 +300,23 @@ export function SkillNetworkSvg({
               link.edge.relationship_type === "unlocks" || link.edge.relationship_type === "requires_skill"
                 ? String(link.edge.level ?? "")
                 : link.edge.item_name ?? "";
+            const hot =
+              Boolean(highlightId) &&
+              (link.edge.from_node_id === highlightId || link.edge.to_node_id === highlightId);
+            const showLabel = Boolean(label) && (hot || Boolean(isolatedId));
             return (
               <g key={link.edge.id}>
                 <path
                   d={`M ${start.x} ${start.y} L ${end.x} ${end.y}`}
-                  className={feeds ? "osrs-quest__edge" : "osrs-quest__edge osrs-quest__edge--skill"}
+                  className={[
+                    feeds ? "osrs-quest__edge" : "osrs-quest__edge osrs-quest__edge--skill",
+                    hot ? "osrs-quest__edge--highlight" : "",
+                    highlightId && !hot ? "osrs-quest__edge--dim" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 />
-                {label ? (
+                {showLabel ? (
                   <text className="osrs-quest__edge-label" x={(start.x + end.x) / 2} y={(start.y + end.y) / 2 - 4} textAnchor="middle">
                     {label}
                   </text>
@@ -331,11 +328,20 @@ export function SkillNetworkSvg({
         <g className="osrs-quest__nodes">
           {nodes.map((node) => {
             if (node.x == null || node.y == null) return null;
+            const visibleIds = new Set(nodes.map((item) => item.id));
+            const chip = node.category === "skill" ? skillChipLevel(node, links.map((link) => link.edge), visibleIds) : null;
             const laid: LaidOutSkillNode = {
               ...node,
               x: node.x - node.width / 2,
               y: node.y - node.height / 2,
-              skillReq: node.level != null && node.category === "method" ? { levelText: String(node.level) } : null,
+              skillReq:
+                node.category === "skill"
+                  ? chip
+                    ? { levelText: chip }
+                    : null
+                  : node.level != null
+                    ? { levelText: String(node.level) }
+                    : null,
             };
             return (
               <SkillNodeMark
@@ -345,12 +351,14 @@ export function SkillNetworkSvg({
                 isFocus={node.id === isolatedId}
                 isHighlight={node.id === highlightId || node.id === isolatedId}
                 muted={false}
+                compactSkill={node.category === "skill"}
                 onActivate={() => onNodeClick(node.id)}
                 onMenu={(point) => onNodeMenu(node.id, point)}
                 onFocus={() => onNodeFocus(node.id)}
                 onPointerDown={(event) => beginDrag(node, event)}
                 onPointerMove={(event) => moveDrag(node, event)}
                 onPointerUp={(event) => endDrag(node, event)}
+                onPointerCancel={(event) => endDrag(node, event)}
               />
             );
           })}

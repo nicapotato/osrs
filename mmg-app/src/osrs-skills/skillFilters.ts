@@ -8,7 +8,7 @@ export type SkillFilters = {
 
 export const EMPTY_SKILL_FILTERS: SkillFilters = {
   members: "all",
-  minCross: 3,
+  minCross: 1,
   skill: "",
 };
 

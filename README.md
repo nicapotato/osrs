@@ -12,10 +12,10 @@ Static Old School RuneScape tools. GitHub Pages serves the repo root.
 | `/mmg/` | Money maker rankings, calculator, and character lookup (Vite build) |
 | `/mmg/c` | Character page (Wise Old Man) |
 | `/quests/` | Quest / skill dependency graph |
-| `/quests/network/` | Full quest force-layout map |
+| `/quests/network/` | Quest skill-requirement heatmap (force map is a scoped view) |
 | `/diaries/` | Achievement diary skill requirements |
 | `/skills/` | Skill unlock timeline (willow at 30, etc.) |
-| `/skills/network/` | Cross-skill method network |
+| `/skills/network/` | Skill method heatmap (force, chord, and sankey are scoped views) |
 
 ## Sotetseg maze trainer
 
@@ -31,7 +31,7 @@ After you change `mmg-app/`, run `make build` and commit `mmg/`, `quests/`, `ski
 
 ## Skill method graph
 
-Static graph built from [Module:Skill calc](https://oldschool.runescape.wiki/w/Module:Skill_calc), `{Skill}/Level up table` pages, and the wiki Bucket `recipe` store. `make build-skill-graph` writes `mmg-app/public/osrs-skills/graph.json`. Timeline view is the in-game skill-guide unlocks; the network view highlights methods that touch two or more skills (item feeds plus multi-skill recipes). Wise Old Man overlays locked vs ready.
+Static graph built from [Module:Skill calc](https://oldschool.runescape.wiki/w/Module:Skill_calc), `{Skill}/Level up table` pages, and the wiki Bucket `recipe` store. `make build-skill-graph` writes `mmg-app/public/osrs-skills/graph.json`. The skill guide packs occupied unlock levels and opens on the loaded character's current level. `/skills/network/` opens on a max-level heatmap; force layout stays scoped to one skill. Wise Old Man overlays locked vs ready and ranks closest next methods by remaining XP.
 
 Wiki content is CC BY-NC-SA 3.0.
 

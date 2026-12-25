@@ -13,7 +13,8 @@ import { SkillTimelineSvg } from "./SkillTimelineSvg";
 import { indexSkillGraph, wikiUrl } from "./graphIndex";
 import { loadSkillGraph } from "./loadGraph";
 import { playerContextFromProfile, statusForNode } from "./playerState";
-import type { SkillGraph, SkillGraphNode, SkillPlayerStatus } from "./types";
+import { rankMethod, sortMethodRanks } from "./skillRequirements";
+import type { SkillGapMetric, SkillGraph, SkillGraphNode, SkillPlayerStatus } from "./types";
 
 const DEFAULT_FOCUS_ID = "skill:woodcutting";
 
@@ -30,6 +31,7 @@ export default function OsrsSkillGraphPage() {
   const [profile, setProfile] = useState<CharacterProfile | null>(() => getActiveRankingsProfile().wom_player);
   const [usernameInput, setUsernameInput] = useState(profile?.displayName ?? "");
   const [womLoading, setWomLoading] = useState(false);
+  const [gapMetric, setGapMetric] = useState<SkillGapMetric>("xp");
 
   useEffect(() => {
     let cancelled = false;
@@ -76,14 +78,29 @@ export default function OsrsSkillGraphPage() {
             (node.skill_key ?? "").toLowerCase().includes(needle)
           );
         }
-        if (node.category === "skill") return true;
-        return Boolean(focusSkill) && node.primary_skill === focusSkill;
+        return Boolean(focusSkill) && node.category === "method" && node.primary_skill === focusSkill;
       })
       .sort((a, b) => {
-        if (a.category !== b.category) return a.category === "skill" ? -1 : 1;
+        if (a.category !== b.category) return a.category === "method" ? -1 : 1;
         return (a.level ?? 0) - (b.level ?? 0) || a.label.localeCompare(b.label);
       });
   }, [focusId, graph, indexed, query]);
+
+  const focusSkillKey = focus?.category === "skill" ? focus.skill_key ?? focus.label : focus?.primary_skill ?? null;
+  const currentLevel = focusSkillKey && playerCtx.hasSkills ? playerCtx.skillLevels[focusSkillKey] ?? 1 : null;
+  const skillMethods = useMemo(() => {
+    if (!graph || !focusSkillKey) return [];
+    return graph.nodes.filter((node) => node.category === "method" && node.primary_skill === focusSkillKey);
+  }, [focusSkillKey, graph]);
+  const readyCount = skillMethods.filter((method) => statusById[method.id] === "ready").length;
+  const lockedCount = skillMethods.filter((method) => statusById[method.id] === "locked").length;
+  const closest = useMemo(() => {
+    if (!graph) return [];
+    const ranks = skillMethods
+      .map((method) => rankMethod(graph, method, profile))
+      .filter((rank) => rank.incomplete || rank.skillReady !== true);
+    return sortMethodRanks(ranks, gapMetric).slice(0, 8);
+  }, [gapMetric, graph, profile, skillMethods]);
 
   const selectNode = useCallback((nodeId: string) => {
     navigate(skillPath(nodeId));
@@ -206,9 +223,16 @@ export default function OsrsSkillGraphPage() {
           </label>
         </div>
 
+        <p className="osrs-skill__status">
+          {focusSkillKey ? `${focusSkillKey}` : focus.label}
+          {currentLevel != null ? ` ${currentLevel}` : ""}
+          {` · ${skillMethods.length} methods`}
+          {playerCtx.hasSkills ? ` · ${readyCount} ready · ${lockedCount} locked` : " · look up a character to mark ready and locked"}
+        </p>
+
         <div className="osrs-quest__layout">
           <ul className="osrs-skill__picker">
-            {listNodes.slice(0, 80).map((node) => (
+            {listNodes.map((node) => (
               <li key={node.id}>
                 <button
                   type="button"
@@ -218,6 +242,8 @@ export default function OsrsSkillGraphPage() {
                   <span className={`osrs-quest__dot osrs-quest__dot--${statusById[node.id] ?? "unknown"}`} />
                   {node.category === "method" && node.level != null ? `${node.level} · ` : ""}
                   {node.label}
+                  {node.category === "method" && statusById[node.id] === "locked" ? " · locked" : ""}
+                  {node.category === "method" && statusById[node.id] === "ready" ? " · ready" : ""}
                 </button>
               </li>
             ))}
@@ -228,6 +254,7 @@ export default function OsrsSkillGraphPage() {
               focusId={focus.id}
               highlightId={selection.highlightId}
               statusById={statusById}
+              currentLevel={focus.category === "skill" ? currentLevel : null}
               onNodeClick={selectNode}
               onNodeMenu={selection.onNodeMenu}
               onNodeFocus={selection.onNodeFocus}
@@ -247,7 +274,58 @@ export default function OsrsSkillGraphPage() {
       </div>
 
       <SkillGraphLegend variant="timeline" />
-      <FocusDetail focus={focus} incoming={incoming} outgoing={outgoing} nodesById={indexed.nodesById} onSelect={selectNode} fetchedAt={graph.source.fetched_at} license={graph.source.license} />
+      <section className="osrs-quest__goals" aria-label="Closest next methods">
+        <div className="osrs-quest__goals-head">
+          <h2>Closest next</h2>
+          <label>
+            Rank by
+            <select value={gapMetric} onChange={(event) => setGapMetric(event.target.value as SkillGapMetric)}>
+              <option value="xp">Remaining XP</option>
+              <option value="levels">Missing levels</option>
+            </select>
+          </label>
+        </div>
+        {!playerCtx.hasSkills ? (
+          <p className="osrs-quest__heatmap-panel-hint">
+            Look up a Wise Old Man character to rank locked methods by remaining XP or missing levels.
+          </p>
+        ) : closest.length === 0 ? (
+          <p className="osrs-quest__empty">Every method for this skill is ready.</p>
+        ) : (
+          <ol className="osrs-quest__goals-list">
+            {closest.map((rank) => (
+              <li key={rank.id}>
+                <button type="button" className="osrs-quest__list-btn" onClick={() => selectNode(rank.id)}>
+                  <span>
+                    <span className="osrs-quest__heatmap-quest">{rank.label}</span>
+                    <span className="osrs-quest__heatmap-quest-meta">
+                      {rank.incomplete
+                        ? "Requirements incomplete on the wiki snapshot"
+                        : `${
+                            gapMetric === "xp"
+                              ? `${Math.round(rank.remainingXp ?? 0).toLocaleString("en-GB")} XP`
+                              : `${rank.missingLevels ?? "?"} levels`
+                          } · ${rank.skillReady ? "skills ready" : "skills short"}`}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <FocusDetail
+        focus={focus}
+        incoming={incoming}
+        outgoing={outgoing}
+        nodesById={indexed.nodesById}
+        profile={profile}
+        graph={graph}
+        status={statusById[focus.id] ?? "unknown"}
+        onSelect={selectNode}
+        fetchedAt={graph.source.fetched_at}
+        license={graph.source.license}
+      />
     </div>
   );
 }
@@ -257,6 +335,9 @@ function FocusDetail({
   incoming,
   outgoing,
   nodesById,
+  profile,
+  graph,
+  status,
   onSelect,
   fetchedAt,
   license,
@@ -265,6 +346,9 @@ function FocusDetail({
   incoming: SkillGraph["edges"];
   outgoing: SkillGraph["edges"];
   nodesById: Map<string, SkillGraphNode>;
+  profile: CharacterProfile | null;
+  graph: SkillGraph;
+  status: SkillPlayerStatus;
   onSelect: (id: string) => void;
   fetchedAt: string;
   license: string;
@@ -272,6 +356,7 @@ function FocusDetail({
   const unlocks = incoming.filter((edge) => edge.relationship_type === "unlocks" || edge.relationship_type === "requires_skill");
   const feedsIn = incoming.filter((edge) => edge.relationship_type === "feeds");
   const feedsOut = outgoing.filter((edge) => edge.relationship_type === "feeds");
+  const rank = focus.category === "method" ? rankMethod(graph, focus, profile) : null;
   return (
     <section className="osrs-quest__detail">
       <h2>{focus.label}</h2>
@@ -282,10 +367,25 @@ function FocusDetail({
           focus.level != null ? `level ${focus.level}` : null,
           focus.members === false ? "F2P" : focus.members ? "Members" : null,
           focus.cross_skill_count != null ? `${focus.cross_skill_count} skills` : null,
+          status === "ready" ? "ready" : status === "locked" ? "locked" : null,
+          rank && rank.remainingXp != null ? `${Math.round(rank.remainingXp).toLocaleString("en-GB")} XP remaining` : null,
         ]
           .filter(Boolean)
           .join(" · ")}
       </p>
+      {rank && rank.gaps.length > 0 ? (
+        <p className="osrs-quest__meta">
+          {rank.gaps
+            .map((gap) =>
+              gap.met == null
+                ? `${gap.skillLabel} ${gap.targetLevel}`
+                : gap.met
+                  ? `${gap.skillLabel} ${gap.targetLevel} met`
+                  : `${gap.skillLabel} ${gap.currentLevel ?? "?"} → ${gap.targetLevel} (−${gap.missingLevels})`,
+            )
+            .join(" · ")}
+        </p>
+      ) : null}
       <p>
         <a href={wikiUrl(focus)} target="_blank" rel="noreferrer">
           Open on OSRS Wiki

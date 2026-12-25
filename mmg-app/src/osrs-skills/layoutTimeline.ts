@@ -9,18 +9,41 @@ export type LaidOutSkillNode = SkillGraphNode & {
   skillReq: { levelText: string } | null;
 };
 
+export type TimelineRailMark = {
+  level: number;
+  y: number;
+  current: boolean;
+};
+
+export type TimelineHeader = {
+  label: string;
+  x: number;
+};
+
+export type SkillTimelineLayout = {
+  nodes: LaidOutSkillNode[];
+  edges: SkillGraphEdge[];
+  width: number;
+  height: number;
+  rail: TimelineRailMark[];
+  headers: TimelineHeader[];
+  currentY: number | null;
+  kind: "timeline" | "neighborhood";
+};
+
 const METHOD_HEIGHT = 50;
 const LEVEL_GAP = 58;
 const COL_GAP = 12;
 const PAD_X = 96;
 const PAD_Y = 28;
+const WRAP_WIDTH = 860;
+const SKILL_CHIP = { width: 56, height: 32 };
 
-export function layoutSkillTimeline(graph: SkillGraph, skillId: string): {
-  nodes: LaidOutSkillNode[];
-  edges: SkillGraphEdge[];
-  width: number;
-  height: number;
-} {
+export function layoutSkillTimeline(
+  graph: SkillGraph,
+  skillId: string,
+  currentLevel: number | null = null,
+): SkillTimelineLayout {
   const { nodesById, outgoing } = indexSkillGraph(graph);
   const skill = nodesById.get(skillId);
   if (!skill || skill.category !== "skill") {
@@ -45,24 +68,37 @@ export function layoutSkillTimeline(graph: SkillGraph, skillId: string): {
     byLevel.set(level, bucket);
   }
 
-  const size = skillNodeSize();
   const laid: LaidOutSkillNode[] = [
     {
       ...skill,
       x: 16,
       y: PAD_Y,
-      width: size.width,
-      height: size.height,
-      skillReq: null,
+      width: SKILL_CHIP.width,
+      height: SKILL_CHIP.height,
+      skillReq: currentLevel != null ? { levelText: String(currentLevel) } : null,
     },
   ];
-  let maxX = 16 + size.width;
-  const edges: SkillGraphEdge[] = [];
-  for (const [level, bucket] of [...byLevel.entries()].sort((a, b) => a[0] - b[0])) {
+  const rail: TimelineRailMark[] = [];
+  let maxX = 16 + SKILL_CHIP.width;
+  let y = PAD_Y;
+  let currentY: number | null = null;
+  const levels = [...byLevel.keys()].sort((a, b) => a - b);
+  for (const level of levels) {
+    const bucket = byLevel.get(level) ?? [];
+    const rowY = y;
+    const isCurrent =
+      currentLevel != null &&
+      level <= currentLevel &&
+      (levels.find((next) => next > level) ?? 99) > currentLevel;
+    rail.push({ level, y: rowY + METHOD_HEIGHT / 2, current: isCurrent || level === currentLevel });
+    if (isCurrent || level === currentLevel) currentY = rowY;
     let x = PAD_X;
-    const y = PAD_Y + (level - 1) * LEVEL_GAP;
     for (const method of bucket) {
       const width = methodWidth(method.label);
+      if (x > PAD_X && x + width > WRAP_WIDTH) {
+        x = PAD_X;
+        y += LEVEL_GAP;
+      }
       laid.push({
         ...method,
         x,
@@ -71,31 +107,28 @@ export function layoutSkillTimeline(graph: SkillGraph, skillId: string): {
         height: METHOD_HEIGHT,
         skillReq: { levelText: String(level) },
       });
-      edges.push({
-        id: `timeline:${skillId}:${method.id}`,
-        from_node_id: skillId,
-        to_node_id: method.id,
-        relationship_type: "unlocks",
-        level,
-      });
       x += width + COL_GAP;
       maxX = Math.max(maxX, x);
     }
+    y += LEVEL_GAP;
+  }
+  if (currentY == null && currentLevel != null && rail.length > 0) {
+    const next = rail.find((mark) => mark.level > currentLevel);
+    currentY = (next ?? rail[rail.length - 1]).y - METHOD_HEIGHT / 2;
   }
   return {
     nodes: laid,
-    edges,
+    edges: [],
     width: Math.max(maxX + 24, 720),
-    height: PAD_Y * 2 + 99 * LEVEL_GAP,
+    height: Math.max(y + PAD_Y, 220),
+    rail,
+    headers: [],
+    currentY,
+    kind: "timeline",
   };
 }
 
-export function layoutSkillNeighborhood(graph: SkillGraph, focusId: string): {
-  nodes: LaidOutSkillNode[];
-  edges: SkillGraphEdge[];
-  width: number;
-  height: number;
-} {
+export function layoutSkillNeighborhood(graph: SkillGraph, focusId: string): SkillTimelineLayout {
   const { nodesById, incoming, outgoing } = indexSkillGraph(graph);
   const focus = nodesById.get(focusId);
   if (!focus) throw new Error(`skill neighborhood: unknown ${focusId}`);
@@ -122,12 +155,15 @@ export function layoutSkillNeighborhood(graph: SkillGraph, focusId: string): {
     col.sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || a.label.localeCompare(b.label));
   }
   const laid: LaidOutSkillNode[] = [];
-  const colX = [24, 280, 560];
+  const colX = [24, 280, 620];
   let height = 80;
   for (let col = 0; col < columns.length; col += 1) {
-    let y = 24;
+    let y = 44;
     for (const node of columns[col]) {
-      const size = node.category === "skill" ? skillNodeSize() : { width: methodWidth(node.label), height: METHOD_HEIGHT };
+      const size =
+        node.category === "skill"
+          ? { width: Math.max(skillNodeSize().width, methodWidth(node.label)), height: skillNodeSize().height }
+          : { width: methodWidth(node.label), height: METHOD_HEIGHT };
       const reqEdge = (incoming.get(node.id) ?? []).find(
         (edge) => edge.relationship_type === "unlocks" || edge.relationship_type === "requires_skill",
       );
@@ -144,5 +180,18 @@ export function layoutSkillNeighborhood(graph: SkillGraph, focusId: string): {
     }
   }
   const edges = graph.edges.filter((edge) => ids.has(edge.from_node_id) && ids.has(edge.to_node_id));
-  return { nodes: laid, edges, width: 820, height: height + 24 };
+  return {
+    nodes: laid,
+    edges,
+    width: 860,
+    height: height + 24,
+    rail: [],
+    headers: [
+      { label: "Needs", x: colX[0] },
+      { label: focus.category === "skill" ? "Skill" : "Method", x: colX[1] },
+      { label: "Unlocks and feeds", x: colX[2] },
+    ],
+    currentY: null,
+    kind: "neighborhood",
+  };
 }

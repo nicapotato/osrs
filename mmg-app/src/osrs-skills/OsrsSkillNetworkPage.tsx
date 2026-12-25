@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -9,15 +9,23 @@ import { useQuestGraphSelection } from "../osrs-quests/graphInteraction";
 import { SKILLS_PATH, skillPath } from "../routes";
 import { SkillChordSvg } from "./SkillChordSvg";
 import { SkillGraphLegend } from "./SkillGraphLegend";
+import { SkillHeatmap } from "./SkillHeatmap";
 import { SkillNetworkSvg } from "./SkillNetworkSvg";
 import { SkillNodeMenu } from "./SkillNodeMenu";
 import { SkillSankeySvg } from "./SkillSankeySvg";
 import { indexSkillGraph } from "./graphIndex";
-import { skillNetworkSubgraph } from "./layoutNetwork";
+import { FORCE_DEFAULT_SKILL, forceScopeReady, skillNetworkSubgraph } from "./layoutNetwork";
 import { loadSkillGraph } from "./loadGraph";
 import { playerContextFromProfile, statusForNode } from "./playerState";
-import { EMPTY_SKILL_FILTERS, uniquePrimarySkills, type SkillFilters } from "./skillFilters";
-import type { CrossSkillFilter, MembersFilter, SkillGraph, SkillNetworkView, SkillPlayerStatus } from "./types";
+import { EMPTY_SKILL_FILTERS, methodMatchesFilters, uniquePrimarySkills, type SkillFilters } from "./skillFilters";
+import type {
+  CrossSkillFilter,
+  MembersFilter,
+  SkillGraph,
+  SkillHeatmapColumns,
+  SkillNetworkView,
+  SkillPlayerStatus,
+} from "./types";
 
 function wikiCreditDate(iso: string): string {
   return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium" });
@@ -28,7 +36,9 @@ export default function OsrsSkillNetworkPage() {
   const [graph, setGraph] = useState<SkillGraph | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<SkillFilters>(EMPTY_SKILL_FILTERS);
-  const [view, setView] = useState<SkillNetworkView>("force");
+  const sharedFiltersRef = useRef(EMPTY_SKILL_FILTERS);
+  const [view, setView] = useState<SkillNetworkView>("heatmap");
+  const [heatmapColumns, setHeatmapColumns] = useState<SkillHeatmapColumns>("skill");
   const [profile, setProfile] = useState<CharacterProfile | null>(() => getActiveRankingsProfile().wom_player);
   const [usernameInput, setUsernameInput] = useState(profile?.displayName ?? "");
   const [womLoading, setWomLoading] = useState(false);
@@ -63,6 +73,10 @@ export default function OsrsSkillNetworkPage() {
     () => (graph ? skillNetworkSubgraph(graph, filters, isolatedId) : null),
     [filters, graph, isolatedId],
   );
+  const heatmapMethods = useMemo(() => {
+    if (!graph) return [];
+    return graph.nodes.filter((node) => node.category === "method" && methodMatchesFilters(node, filters));
+  }, [filters, graph]);
 
   const focusNode = useCallback(
     (nodeId: string) => {
@@ -125,6 +139,9 @@ export default function OsrsSkillNetworkPage() {
     throw new Error(`skill network: menu missing ${menu.nodeId}`);
   }
 
+  const shownCount = view === "heatmap" ? heatmapMethods.length : visible.nodes.filter((node) => node.category === "method").length;
+  const forceReady = forceScopeReady(filters.skill, isolatedId);
+
   return (
     <div className="osrs-mmg osrs-quest">
       <div className="osrs-quest__stage">
@@ -143,12 +160,37 @@ export default function OsrsSkillNetworkPage() {
         <div className="osrs-quest__toolbar">
           <label className="osrs-mmg__field osrs-quest__field">
             View
-            <select value={view} onChange={(event) => setView(event.target.value as SkillNetworkView)}>
+            <select
+              value={view}
+              onChange={(event) => {
+                const next = event.target.value as SkillNetworkView;
+                if (next === "force" && view !== "force") {
+                  sharedFiltersRef.current = filters;
+                  setFilters((prev) => (prev.skill ? prev : { ...prev, skill: FORCE_DEFAULT_SKILL }));
+                } else if (view === "force" && next !== "force") {
+                  setFilters(sharedFiltersRef.current);
+                }
+                setView(next);
+              }}
+            >
+              <option value="heatmap">Skill heatmap</option>
               <option value="force">Force network</option>
               <option value="chord">Chord</option>
               <option value="sankey">Sankey</option>
             </select>
           </label>
+          {view === "heatmap" ? (
+            <label className="osrs-mmg__field osrs-quest__field">
+              Columns
+              <select
+                value={heatmapColumns}
+                onChange={(event) => setHeatmapColumns(event.target.value as SkillHeatmapColumns)}
+              >
+                <option value="skill">Primary skill</option>
+                <option value="methodType">Method type</option>
+              </select>
+            </label>
+          ) : null}
           <label className="osrs-mmg__field osrs-quest__field">
             Cross-skill
             <select
@@ -176,7 +218,7 @@ export default function OsrsSkillNetworkPage() {
           <label className="osrs-mmg__field osrs-quest__field">
             Primary skill
             <select value={filters.skill} onChange={(event) => setFilters((prev) => ({ ...prev, skill: event.target.value }))}>
-              <option value="">All skills</option>
+              <option value="">{view === "force" ? "Choose a skill" : "All skills"}</option>
               {skillOptions.map((skill) => (
                 <option key={skill} value={skill}>
                   {skill}
@@ -184,7 +226,7 @@ export default function OsrsSkillNetworkPage() {
               ))}
             </select>
           </label>
-          <p className="osrs-mmg__search-count osrs-quest__field">{visible.nodes.filter((node) => node.category === "method").length} methods</p>
+          <p className="osrs-mmg__search-count osrs-quest__field">{shownCount} methods</p>
           <label className="osrs-mmg__field osrs-quest__field osrs-quest__field--grow">
             Wise Old Man
             <span className="osrs-quest__wom">
@@ -199,28 +241,55 @@ export default function OsrsSkillNetworkPage() {
               <button type="button" className="osrs-mmg__btn" disabled={womLoading || !usernameInput.trim()} onClick={() => void runWom("load")}>
                 {womLoading ? "…" : "Lookup"}
               </button>
+              <button
+                type="button"
+                className="osrs-mmg__btn osrs-mmg__btn--ghost"
+                disabled={womLoading || !usernameInput.trim()}
+                onClick={() => void runWom("refresh")}
+              >
+                Refresh
+              </button>
             </span>
           </label>
         </div>
 
-        <div className="osrs-quest__canvas">
-          {visible.nodes.length === 0 ? (
+        <div className={`osrs-quest__canvas${view === "heatmap" ? " osrs-quest__canvas--heatmap" : ""}`}>
+          {view !== "heatmap" && visible.nodes.length === 0 ? (
             <p className="osrs-quest__empty">Nothing matches these filters.</p>
+          ) : view === "heatmap" ? (
+            heatmapMethods.length === 0 ? (
+              <p className="osrs-quest__empty">Nothing matches these filters.</p>
+            ) : (
+              <SkillHeatmap
+                graph={graph}
+                methods={heatmapMethods}
+                statusById={statusById}
+                profile={profile}
+                columnMode={heatmapColumns}
+                onNodeFocus={selection.onNodeFocus}
+              />
+            )
           ) : view === "force" ? (
-            <SkillNetworkSvg
-              graph={graph}
-              filters={filters}
-              isolatedId={isolatedId}
-              highlightId={isolatedId}
-              statusById={statusById}
-              onNodeClick={onNetworkNodeClick}
-              onNodeMenu={selection.onNodeMenu}
-              onNodeFocus={selection.onNodeFocus}
-              onBackgroundClick={() => {
-                setIsolatedId(null);
-                selection.clear();
-              }}
-            />
+            !forceReady ? (
+              <p className="osrs-quest__empty">
+                Force network needs one skill. Woodcutting is the default; pick another skill or isolate a method.
+              </p>
+            ) : (
+              <SkillNetworkSvg
+                graph={graph}
+                filters={filters}
+                isolatedId={isolatedId}
+                highlightId={isolatedId}
+                statusById={statusById}
+                onNodeClick={onNetworkNodeClick}
+                onNodeMenu={selection.onNodeMenu}
+                onNodeFocus={selection.onNodeFocus}
+                onBackgroundClick={() => {
+                  setIsolatedId(null);
+                  selection.clear();
+                }}
+              />
+            )
           ) : view === "chord" ? (
             <SkillChordSvg
               graph={graph}
@@ -248,10 +317,15 @@ export default function OsrsSkillNetworkPage() {
         </div>
       </div>
 
-      <SkillGraphLegend variant="network" />
+      <SkillGraphLegend variant={view === "heatmap" ? "heatmap" : "network"} />
       <p className="osrs-quest__credit">
         Wiki data {wikiCreditDate(graph.source.fetched_at)}. {graph.source.license}. Cross-skill methods from wiki
-        Bucket recipes plus item feeds between gathering and processing. Click a node to isolate its neighborhood.
+        Bucket recipes plus item feeds between gathering and processing.
+        {view === "heatmap"
+          ? " Cells show the highest required level for that skill. Max needed is the highest requirement in the current filters. With a character, green means the requirement is met. Click a cell to see which methods set it."
+          : view === "force"
+            ? " Force network opens on Woodcutting. Higher-level methods sit above lower ones. Skill chips show an icon and the highest required level. Click a node to isolate its neighborhood."
+            : " Click a skill to open its guide."}
       </p>
     </div>
   );

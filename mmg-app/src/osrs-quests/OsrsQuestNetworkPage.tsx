@@ -48,7 +48,7 @@ export default function OsrsQuestNetworkPage() {
   const [usernameInput, setUsernameInput] = useState(profile?.displayName ?? "");
   const [womLoading, setWomLoading] = useState(false);
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
-  const [view, setView] = useState<QuestNetworkView>("pack");
+  const [view, setView] = useState<QuestNetworkView>("heatmap");
   const [heatmapColumns, setHeatmapColumns] = useState<HeatmapColumnMode>("series");
   const [heatmapMetric] = useState<HeatmapMetric>("maxLevel");
   const [heatmapColumnSort, setHeatmapColumnSort] = useState<HeatmapSort>("maxLevel");
@@ -196,8 +196,8 @@ export default function OsrsQuestNetworkPage() {
                 setView(next);
               }}
             >
-              <option value="pack">Family packing</option>
               <option value="heatmap">Skill heatmap</option>
+              <option value="pack">Family packing</option>
               <option value="force">Force network</option>
             </select>
           </label>

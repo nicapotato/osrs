@@ -1,4 +1,4 @@
-export function SkillGraphLegend({ variant }: { variant: "timeline" | "network" }) {
+export function SkillGraphLegend({ variant }: { variant: "timeline" | "network" | "heatmap" }) {
   return (
     <aside className="osrs-quest__legend" aria-label="Skill graph legend">
       <p className="osrs-quest__legend-title">Legend</p>
@@ -15,34 +15,55 @@ export function SkillGraphLegend({ variant }: { variant: "timeline" | "network" 
               Method / unlock
             </li>
             <li>Left color bar is the method's primary skill</li>
+            <li>Ready methods fill green; locked methods fill rose</li>
           </ul>
         </div>
         <div className="osrs-quest__legend-group">
-          <span className="osrs-quest__legend-heading">Lines</span>
-          <ul>
-            <li>
-              <span className="osrs-quest__legend-line osrs-quest__legend-line--skill" aria-hidden />
-              Dashed: skill unlock / extra requirement
-            </li>
-            <li>
-              <span className="osrs-quest__legend-line" aria-hidden />
-              Solid: item feeds another skill
-            </li>
-          </ul>
+          <span className="osrs-quest__legend-heading">{variant === "heatmap" ? "Cells" : "Lines"}</span>
+          {variant === "heatmap" ? (
+            <ul>
+              <li>Columns are primary skills or method types</li>
+              <li>Each cell is the highest required level, not a method count</li>
+              <li>Max needed is the highest requirement in the current filters</li>
+              <li>Without a character, darker green means a higher required level</li>
+              <li>With a character, green means the requirement is met and warmer cells are larger level gaps</li>
+            </ul>
+          ) : (
+            <ul>
+              <li>
+                <span className="osrs-quest__legend-line osrs-quest__legend-line--skill" aria-hidden />
+                Dashed: skill unlock / extra requirement
+              </li>
+              <li>
+                <span className="osrs-quest__legend-line" aria-hidden />
+                Solid: item feeds another skill
+              </li>
+            </ul>
+          )}
         </div>
         <div className="osrs-quest__legend-group">
-          <span className="osrs-quest__legend-heading">{variant === "network" ? "Map" : "Timeline"}</span>
+          <span className="osrs-quest__legend-heading">
+            {variant === "heatmap" ? "Heatmap" : variant === "network" ? "Map" : "Timeline"}
+          </span>
           <ul>
-            {variant === "network" ? (
+            {variant === "heatmap" ? (
+              <>
+                <li>Click a cell to list the methods that set that level</li>
+                <li>Closest next ranks locked methods by remaining XP, with a switch to missing levels</li>
+                <li>Incomplete wiki requirements stay at the bottom of the ranking</li>
+              </>
+            ) : variant === "network" ? (
               <>
                 <li>2+ / 3+ keeps methods that touch multiple skills</li>
-                <li>Hulls group methods by primary skill</li>
+                <li>Force network opens on one skill; Woodcutting is the default</li>
+                <li>Higher-level methods sit above lower ones</li>
                 <li>Click isolates a neighborhood</li>
               </>
             ) : (
               <>
-                <li>Levels run top to bottom like the in-game skill guide</li>
-                <li>Click a method to see what it feeds</li>
+                <li>Only levels that unlock something are drawn, packed top to bottom</li>
+                <li>With a character, the view opens on your current level</li>
+                <li>Click a method to see what it needs and what it feeds</li>
               </>
             )}
             <li>

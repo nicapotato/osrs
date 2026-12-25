@@ -2383,6 +2383,19 @@ html:has(.osrs-mmg--fill) #root {
   pointer-events: none;
 }
 
+.osrs-quest__rail-level--now {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #7b4f17;
+}
+
+.osrs-quest__rail-now {
+  stroke: #c45c12;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
 .osrs-quest__rail-tick {
   cursor: pointer;
 }
@@ -2646,15 +2659,32 @@ html:has(.osrs-mmg--fill) #root {
   border-width: 3px;
 }
 
+.osrs-skill__status {
+  margin: 0 0 0.45rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--osrs-border);
+  background: #f4ead0;
+  color: var(--osrs-text);
+  font-size: 0.82rem;
+}
+
 .osrs-skill__picker {
   flex: 0 0 auto;
-  max-height: 9.5rem;
+  max-height: 22rem;
   overflow: auto;
   margin: 0 0 0.4rem;
   padding: 0.25rem;
   list-style: none;
   border: 1px solid var(--osrs-border-strong);
   background: #f4ead0;
+}
+
+.osrs-skill__now-label,
+.osrs-skill__colhead {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #7b4f17;
+  pointer-events: none;
 }
 
 
@@ -2717,6 +2747,14 @@ html:has(.osrs-mmg--fill) #root {
 
   .osrs-quest__legend-groups {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .osrs-skill__picker {
+    max-height: 8.5rem;
+  }
+
+  .osrs-quest__canvas {
+    min-height: 22rem;
   }
 }
 

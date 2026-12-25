@@ -51,4 +51,6 @@ export type MembersFilter = "all" | "members" | "f2p";
 
 export type CrossSkillFilter = 1 | 2 | 3;
 
-export type SkillNetworkView = "force" | "chord" | "sankey";
+export type SkillNetworkView = "heatmap" | "force" | "chord" | "sankey";
+export type SkillHeatmapColumns = "skill" | "methodType";
+export type SkillGapMetric = "xp" | "levels";

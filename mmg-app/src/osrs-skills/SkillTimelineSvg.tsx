@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from "react";
-
 import { attachQuestGraphZoom } from "../osrs-quests/graphInteraction";
 import { SkillNodeMark } from "./SkillNodeMark";
 import { layoutSkillNeighborhood, layoutSkillTimeline } from "./layoutTimeline";
@@ -10,6 +9,7 @@ type Props = {
   focusId: string;
   highlightId: string | null;
   statusById: Record<string, SkillPlayerStatus>;
+  currentLevel: number | null;
   onNodeClick: (nodeId: string) => void;
   onNodeMenu: (nodeId: string, point: { clientX: number; clientY: number }) => void;
   onNodeFocus: (nodeId: string) => void;
@@ -36,6 +36,7 @@ export function SkillTimelineSvg({
   focusId,
   highlightId,
   statusById,
+  currentLevel,
   onNodeClick,
   onNodeMenu,
   onNodeFocus,
@@ -45,12 +46,16 @@ export function SkillTimelineSvg({
   const layout = useMemo(() => {
     const focus = graph.nodes.find((node) => node.id === focusId);
     if (!focus) throw new Error(`skill timeline: unknown focus ${focusId}`);
-    return focus.category === "skill" ? layoutSkillTimeline(graph, focusId) : layoutSkillNeighborhood(graph, focusId);
-  }, [focusId, graph]);
-  const isSkillFocus = graph.nodes.find((node) => node.id === focusId)?.category === "skill";
+    return focus.category === "skill"
+      ? layoutSkillTimeline(graph, focusId, currentLevel)
+      : layoutSkillNeighborhood(graph, focusId);
+  }, [currentLevel, focusId, graph]);
   const nodesById = new Map(layout.nodes.map((node) => [node.id, node]));
-  const viewWidth = Math.max(layout.width + 80, 1100);
-  const viewHeight = Math.max(layout.height + 40, 720);
+  const viewWidth = Math.max(layout.width + 40, 720);
+  const fullHeight = Math.max(layout.height + 24, 420);
+  const originY =
+    layout.kind === "timeline" && layout.currentY != null ? Math.max(0, layout.currentY - 48) : 0;
+  const viewHeight = layout.kind === "timeline" ? Math.min(640, fullHeight - originY) : fullHeight;
   const hotIds = useMemo(() => {
     if (!highlightId) return null;
     const ids = new Set<string>([highlightId]);
@@ -64,17 +69,17 @@ export function SkillTimelineSvg({
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    return attachQuestGraphZoom(svg, [0.2, 2.5], true);
-  }, [focusId, layout.width, layout.height]);
+    return attachQuestGraphZoom(svg, [0.25, 2.5], true);
+  }, [currentLevel, focusId, layout.currentY, layout.height, layout.kind, layout.width]);
 
   return (
     <svg
       ref={svgRef}
       className="osrs-quest__svg"
-      viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+      viewBox={`0 ${originY} ${viewWidth} ${viewHeight}`}
       preserveAspectRatio="xMinYMin meet"
       role="img"
-      aria-label="Skill unlock timeline"
+      aria-label={layout.kind === "timeline" ? "Skill unlock timeline" : "Skill method neighborhood"}
       onClick={(event) => {
         const target = event.target as Element | null;
         if (target?.closest?.(".osrs-quest__node")) return;
@@ -82,36 +87,81 @@ export function SkillTimelineSvg({
       }}
     >
       <g className="osrs-quest__zoom">
-        {isSkillFocus ? (
+        {layout.kind === "timeline" ? (
           <g className="osrs-skill__rail">
             <line className="osrs-quest__rail-line" x1={80} y1={28} x2={80} y2={layout.height - 20} />
-            {Array.from({ length: 99 }, (_, index) => index + 1).map((level) => {
-              const y = 28 + (level - 1) * 58 + 25;
-              return (
-                <text key={level} className="osrs-quest__rail-level" x={72} y={y} textAnchor="end">
-                  {level % 5 === 0 || level === 1 ? level : ""}
+            {layout.rail.map((mark) => (
+              <text
+                key={mark.level}
+                className={`osrs-quest__rail-level${mark.current ? " osrs-quest__rail-level--now" : ""}`}
+                x={72}
+                y={mark.y + 3}
+                textAnchor="end"
+              >
+                {mark.level}
+              </text>
+            ))}
+            {layout.currentY != null && currentLevel != null ? (
+              <g>
+                <line
+                  className="osrs-quest__rail-now"
+                  x1={88}
+                  y1={layout.currentY - 6}
+                  x2={viewWidth - 24}
+                  y2={layout.currentY - 6}
+                />
+                <text className="osrs-skill__now-label" x={92} y={layout.currentY - 10}>
+                  You {currentLevel}
                 </text>
-              );
-            })}
+              </g>
+            ) : null}
           </g>
-        ) : null}
+        ) : (
+          <g className="osrs-skill__headers">
+            {layout.headers.map((header) => (
+              <text key={header.label} className="osrs-skill__colhead" x={header.x} y={24}>
+                {header.label}
+              </text>
+            ))}
+          </g>
+        )}
         <g className="osrs-quest__edges">
           {layout.edges.map((edge) => {
             const skillish = edge.relationship_type !== "feeds";
             const hot = highlightId ? edge.from_node_id === highlightId || edge.to_node_id === highlightId : false;
+            const label =
+              edge.relationship_type === "feeds"
+                ? edge.item_name ?? ""
+                : edge.level != null
+                  ? String(edge.level)
+                  : "";
+            const from = nodesById.get(edge.from_node_id);
+            const to = nodesById.get(edge.to_node_id);
+            if (!from || !to) throw new Error(`skill timeline: missing endpoints for ${edge.id}`);
             return (
-              <path
-                key={edge.id}
-                d={edgePath(edge, nodesById)}
-                className={[
-                  "osrs-quest__edge",
-                  skillish ? "osrs-quest__edge--skill" : "",
-                  hot ? "osrs-quest__edge--highlight" : "",
-                  highlightId && !hot ? "osrs-quest__edge--dim" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              />
+              <g key={edge.id}>
+                <path
+                  d={edgePath(edge, nodesById)}
+                  className={[
+                    "osrs-quest__edge",
+                    skillish ? "osrs-quest__edge--skill" : "",
+                    hot ? "osrs-quest__edge--highlight" : "",
+                    highlightId && !hot ? "osrs-quest__edge--dim" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                />
+                {label && (!highlightId || hot) ? (
+                  <text
+                    className="osrs-quest__edge-label"
+                    x={(from.x + from.width + to.x) / 2}
+                    y={(from.y + from.height / 2 + to.y + to.height / 2) / 2 - 6}
+                    textAnchor="middle"
+                  >
+                    {label}
+                  </text>
+                ) : null}
+              </g>
             );
           })}
         </g>
@@ -124,6 +174,7 @@ export function SkillTimelineSvg({
               isFocus={node.id === focusId}
               isHighlight={node.id === highlightId}
               muted={Boolean(hotIds && !hotIds.has(node.id))}
+              compactSkill={layout.kind === "timeline" && node.category === "skill"}
               onActivate={() => onNodeClick(node.id)}
               onMenu={(point) => onNodeMenu(node.id, point)}
               onFocus={() => onNodeFocus(node.id)}
