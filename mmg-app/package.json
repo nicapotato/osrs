@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --mode dev",
     "build": "vite build --mode prod",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview --mode prod"
   },
   "dependencies": {

@@ -16,6 +16,12 @@ from pathlib import Path
 from typing import Any
 
 from lua_table import LuaTableError, extract_questreq_table
+from quest_wiki import (
+    fetch_wiki_pages,
+    parse_quest_details_requirements,
+    questreq_key_for_list_name,
+    wiki_title_for_quest,
+)
 
 WIKI_ORIGIN = "https://oldschool.runescape.wiki"
 WIKI_API = f"{WIKI_ORIGIN}/api.php"
@@ -66,6 +72,8 @@ ALLOWED_QUEST_PREFIXES = {"Started"}
 # Questreq key -> Quests/List name when they differ.
 QUEST_NAME_ALIASES = {
     "Recipe for Disaster": "Recipe for Disaster",
+    "Tutorial Island": "Learning the Ropes",
+    "Learning the Ropes": "Learning the Ropes",
 }
 
 KNOWN_CHAINS = {
@@ -374,6 +382,10 @@ def lookup_metadata(name: str, by_name: dict[str, dict[str, Any]]) -> dict[str, 
     alias = QUEST_NAME_ALIASES.get(name)
     if alias and alias in by_name:
         return by_name[alias]
+    reverse = {value: key for key, value in QUEST_NAME_ALIASES.items()}
+    other = reverse.get(name)
+    if other and other in by_name:
+        return by_name[other]
     normalized = normalize_name(name)
     matches = [row for row in by_name.values() if normalize_name(row["name"]) == normalized]
     if len(matches) == 1:
@@ -401,7 +413,80 @@ def skill_tuple_from_lua(raw: Any, quest_name: str) -> tuple[str, int, bool, boo
     return skill_name, level, "boostable" in flags or "boosted" in flags, "ironman" in flags
 
 
-def build_graph(questreq: dict[str, Any], list_meta: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def names_missing_from_questreq(
+    questreq: dict[str, Any],
+    list_meta: dict[str, dict[str, Any]],
+) -> list[str]:
+    keys_by_normalized = {normalize_name(name): name for name in questreq}
+    missing: list[str] = []
+    for list_name in list_meta:
+        key = questreq_key_for_list_name(list_name)
+        if key in questreq or list_name in questreq:
+            continue
+        if normalize_name(key) in keys_by_normalized or normalize_name(list_name) in keys_by_normalized:
+            continue
+        missing.append(list_name)
+    for payload in questreq.values():
+        if not isinstance(payload, dict):
+            continue
+        for raw in payload.get("quests") or []:
+            if not isinstance(raw, str):
+                continue
+            prereq_name, _started = parse_quest_requirement(raw.strip())
+            prereq_name = prereq_name.strip()
+            if prereq_name in questreq:
+                continue
+            if normalize_name(prereq_name) in keys_by_normalized:
+                continue
+            if prereq_name not in missing:
+                missing.append(prereq_name)
+    return missing
+
+
+def supplement_questreq(
+    questreq: dict[str, Any],
+    list_meta: dict[str, dict[str, Any]],
+    pages: dict[str, str],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    merged = dict(questreq)
+    reports: list[dict[str, Any]] = []
+    for name in names_missing_from_questreq(questreq, list_meta):
+        key = questreq_key_for_list_name(name)
+        title = wiki_title_for_quest(name)
+        wikitext = pages.get(title) or pages.get(name)
+        if not wikitext:
+            merged[key] = {"quests": [], "skills": []}
+            reports.append(
+                {
+                    "name": key,
+                    "wiki_title": title,
+                    "complete": False,
+                    "notes": [f"{name}: wiki requirements page was not fetched"],
+                    "quests": [],
+                    "skills": [],
+                }
+            )
+            continue
+        parsed = parse_quest_details_requirements(wikitext, name)
+        merged[key] = {"quests": parsed["quests"], "skills": parsed["skills"]}
+        reports.append(
+            {
+                "name": key,
+                "wiki_title": parsed["source"],
+                "complete": parsed["complete"],
+                "notes": parsed["notes"],
+                "quests": parsed["quests"],
+                "skills": parsed["skills"],
+            }
+        )
+    return merged, reports
+
+
+def build_graph(
+    questreq: dict[str, Any],
+    list_meta: dict[str, dict[str, Any]],
+    supplements: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     nodes: dict[str, dict[str, Any]] = {}
     edges: list[dict[str, Any]] = []
 
@@ -533,7 +618,26 @@ def build_graph(questreq: dict[str, Any], list_meta: dict[str, dict[str, Any]]) 
     if len(edge_ids) != len(set(edge_ids)):
         fail("duplicate edge ids")
 
+    supplement_by_name = {row["name"]: row for row in supplements or []}
+    for node in nodes.values():
+        key = node.get("quest_key")
+        if not isinstance(key, str):
+            continue
+        report = supplement_by_name.get(key)
+        if not report:
+            continue
+        node["requirements_source"] = report.get("wiki_title")
+        node["requirements_complete"] = bool(report.get("complete"))
+        notes = report.get("notes") or []
+        if notes:
+            node["requirements_notes"] = notes
+
     node_list = sorted(nodes.values(), key=lambda node: (node["category"], node["label"]))
+    unresolved = [
+        row["name"]
+        for row in supplements or []
+        if (not row.get("complete")) or row.get("notes")
+    ]
     return {
         "title": "OSRS Quest Dependency Graph",
         "source": {
@@ -541,6 +645,8 @@ def build_graph(questreq: dict[str, Any], list_meta: dict[str, dict[str, Any]]) 
             "quest_list_page": QUEST_LIST_PAGE,
             "fetched_at": datetime.now(timezone.utc).isoformat(),
             "license": "CC BY-NC-SA 3.0 (oldschool.runescape.wiki)",
+            "supplemented": [row["name"] for row in supplements or []],
+            "unresolved": unresolved,
         },
         "nodes": node_list,
         "edges": edges,
@@ -638,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=default_output_path())
     parser.add_argument("--questreq-lua", type=Path)
     parser.add_argument("--quest-list-html", type=Path)
+    parser.add_argument("--quest-pages-dir", type=Path)
+    parser.add_argument("--skip-supplements", action="store_true")
     args = parser.parse_args(argv)
 
     if args.questreq_lua:
@@ -654,7 +762,29 @@ def main(argv: list[str] | None = None) -> int:
     else:
         html = fetch_quest_list_html()
     list_meta = parse_list_metadata(html)
-    graph = build_graph(questreq, list_meta)
+    supplements: list[dict[str, Any]] = []
+    if not args.skip_supplements:
+        missing = names_missing_from_questreq(questreq, list_meta)
+        pages: dict[str, str] = {}
+        if args.quest_pages_dir:
+            for name in missing:
+                title = wiki_title_for_quest(name)
+                for candidate in (title, name):
+                    path = args.quest_pages_dir / f"{candidate.replace(' ', '_').replace('/', '_')}.wiki"
+                    if path.exists():
+                        pages[title] = path.read_text(encoding="utf-8")
+                        pages[name] = pages[title]
+                        break
+        elif missing:
+            titles = [wiki_title_for_quest(name) for name in missing]
+            pages = fetch_wiki_pages(titles)
+        questreq, supplements = supplement_questreq(questreq, list_meta, pages)
+        for row in supplements:
+            status = "ok" if row.get("complete") else "UNRESOLVED"
+            print(f"supplement {status}: {row['name']} from {row.get('wiki_title')}")
+            if row.get("notes"):
+                print(f"  notes: {'; '.join(row['notes'])}")
+    graph = build_graph(questreq, list_meta, supplements)
     validate_graph(graph)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(graph, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

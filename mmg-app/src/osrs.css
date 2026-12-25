@@ -2210,7 +2210,43 @@ html:has(.osrs-mmg--fill) #root {
   font-weight: 700;
 }
 
-.osrs-quest__heatmap-panel-meta,
+.osrs-quest__heatmap-panel-meta {
+  margin: 0 0 0.65rem;
+  color: var(--osrs-text-muted);
+  font-size: 0.82rem;
+}
+
+.osrs-quest__heatmap-gap {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.osrs-quest__goals {
+  padding: 0.75rem 0.85rem 1rem;
+  border-top: 1px solid var(--osrs-border);
+}
+
+.osrs-quest__goals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.osrs-quest__goals-head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.osrs-quest__goals-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .osrs-quest__heatmap-panel-hint {
   margin: 0 0 0.65rem;
   color: var(--osrs-text-muted);
@@ -2410,6 +2446,24 @@ html:has(.osrs-mmg--fill) #root {
 
 .osrs-quest__node-level {
   fill: #2f4a1f;
+}
+
+.osrs-quest__node-skill-level {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #1a1208;
+  pointer-events: none;
+}
+
+.osrs-quest__node-prereq {
+  fill: #8a3030;
+}
+
+.osrs-quest__node-prereq-text {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #f4ead0;
+  pointer-events: none;
 }
 
 .osrs-quest__node-level-text {

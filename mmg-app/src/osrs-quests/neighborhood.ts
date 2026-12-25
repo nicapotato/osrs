@@ -116,13 +116,15 @@ export function skillReqForNode(
     if (edge.level == null) throw new Error(`quest graph: skill edge ${edge.id} missing level`);
     return edge.level;
   });
-  const min = Math.min(...levels);
   const max = Math.max(...levels);
+  const focusLevel = toFocus?.level;
   return {
-    levelText: min === max ? String(min) : `${min}–${max}`,
+    levelText: String(focusLevel ?? max),
     boostable: outs.some((edge) => edge.boostable),
   };
 }
+
+export const SKILL_CHIP_SIZE = { width: 52, height: 28 };
 
 export function layoutNeighborhood(graph: QuestGraph, focusId: string): {
   nodes: LaidOutQuestNode[];
@@ -175,9 +177,10 @@ export function layoutNeighborhood(graph: QuestGraph, focusId: string): {
     let rowY = PAD_Y;
     bucket.forEach((node) => {
       const skillReq = skillReqForNode(node, graph.edges, focusId, visibleIds);
-      const extra = skillReq ? (skillReq.levelText.length > 3 ? 46 : 36) : 0;
-      const width = questNodeWidth(node.label, extra);
-      const height = questNodeHeight(node.category);
+      const compactSkill = node.category === "skill";
+      const extra = !compactSkill && skillReq ? (skillReq.levelText.length > 3 ? 46 : 36) : 0;
+      const width = compactSkill ? SKILL_CHIP_SIZE.width : questNodeWidth(node.label, extra);
+      const height = compactSkill ? SKILL_CHIP_SIZE.height : questNodeHeight(node.category);
       laid.push({
         ...node,
         x: colX,

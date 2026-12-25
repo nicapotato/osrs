@@ -19,6 +19,9 @@ const tornado_row  = 4;
 const SEGMENT_ROWS = 14;
 const CAMERA_ANIM_MS = 280;
 const BEST_KEY = "sote-infinite-best:";
+const SFX_KEY = "sote-sfx-enabled";
+const TICK_AUDIO_KEY = "sote-tick-audio-enabled";
+const FLOAT_LIFE_MS = 750;
 const DURATIONS = {
 	"10": 10000,
 	"30": 30000,
@@ -47,8 +50,8 @@ const color_tilestal = "#FFFF00";
 const color_linesolv = "#FF4500";
 const color_lineplay = "#6495ED";
 const color_circmove = "#FFFFFF";
-const color_circpass = "#008000";
-const color_circfail = "#DC143C";
+const color_circpass = "#2dff4a";
+const color_circfail = "#ff2a2a";
 const solv_font      = "Arial";
 
 var canvas = document.getElementById("sotetseg-maze");
@@ -58,6 +61,120 @@ canvas.height = tile_size * (maze_height); // need +1 for the extra row at the t
 
 var imgTornado = new Image();
 imgTornado.src = "tornado.png";
+
+function readAudioPrefs() {
+	try {
+		sfxEnabled = localStorage.getItem(SFX_KEY) !== "0";
+		tickAudioEnabled = localStorage.getItem(TICK_AUDIO_KEY) !== "0";
+	} catch (err) {
+		sfxEnabled = true;
+		tickAudioEnabled = true;
+	}
+}
+
+function writeAudioPrefs() {
+	try {
+		localStorage.setItem(SFX_KEY, sfxEnabled ? "1" : "0");
+		localStorage.setItem(TICK_AUDIO_KEY, tickAudioEnabled ? "1" : "0");
+	} catch (err) {
+		return;
+	}
+}
+
+function syncAudioToggles() {
+	const sfxBtn = document.getElementById("btn-sfx");
+	const tickBtn = document.getElementById("btn-tick-audio");
+	if (sfxBtn) {
+		sfxBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
+	}
+	if (tickBtn) {
+		tickBtn.setAttribute("aria-pressed", tickAudioEnabled ? "true" : "false");
+	}
+}
+
+function ensureAudio() {
+	const Ctor = window.AudioContext || window.webkitAudioContext;
+	if (!Ctor) {
+		return null;
+	}
+	if (!audioCtx) {
+		audioCtx = new Ctor();
+	}
+	if (audioCtx.state === "suspended") {
+		audioCtx.resume();
+	}
+	return audioCtx;
+}
+
+function playTone(freq, duration, type, gain, when, slideTo) {
+	if (!sfxEnabled) {
+		return;
+	}
+	const ctx = ensureAudio();
+	if (!ctx) {
+		return;
+	}
+	const t0 = when == null ? ctx.currentTime : when;
+	const osc = ctx.createOscillator();
+	const amp = ctx.createGain();
+	osc.type = type || "square";
+	osc.frequency.setValueAtTime(freq, t0);
+	if (slideTo) {
+		osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
+	}
+	amp.gain.setValueAtTime(0.0001, t0);
+	amp.gain.exponentialRampToValueAtTime(gain || 0.07, t0 + 0.008);
+	amp.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+	osc.connect(amp);
+	amp.connect(ctx.destination);
+	osc.start(t0);
+	osc.stop(t0 + duration + 0.02);
+}
+
+function playTickSound() {
+	if (!sfxEnabled || !tickAudioEnabled) {
+		return;
+	}
+	const accent = tickBeat === 1;
+	playTone(accent ? 980 : 720, 0.045, "square", accent ? 0.07 : 0.042);
+}
+
+function playClickSound(stalled) {
+	playTone(stalled ? 420 : 620, 0.05, "triangle", 0.065);
+}
+
+function playStallSound() {
+	playTone(180, 0.09, "sawtooth", 0.055);
+}
+
+function playDamageSound() {
+	playTone(260, 0.08, "square", 0.055, null, 180);
+}
+
+function playFinishSound() {
+	if (!sfxEnabled) {
+		return;
+	}
+	const ctx = ensureAudio();
+	if (!ctx) {
+		return;
+	}
+	playTone(523, 0.1, "triangle", 0.065, ctx.currentTime);
+	playTone(659, 0.1, "triangle", 0.065, ctx.currentTime + 0.09);
+	playTone(784, 0.14, "triangle", 0.075, ctx.currentTime + 0.18);
+}
+
+function playFailSound() {
+	if (!sfxEnabled) {
+		return;
+	}
+	const ctx = ensureAudio();
+	if (!ctx) {
+		return;
+	}
+	playTone(392, 0.12, "sawtooth", 0.055, ctx.currentTime);
+	playTone(247, 0.18, "sawtooth", 0.065, ctx.currentTime + 0.12);
+}
 
 class Point {
 	constructor(x, y) {
@@ -137,6 +254,7 @@ function applyModeUi() {
 	const page = document.querySelector(".sote");
 	if (page) {
 		page.classList.toggle("sote--infinite", infinite);
+		page.classList.toggle("sote--review", isReview());
 	}
 	const modeSelect = document.getElementById("mode-select");
 	if (modeSelect) {
@@ -243,9 +361,15 @@ function drawPathTile(x, y) {
 		ctx.fillStyle = color_circfail;
 		team_damaged = true;
 	}
-	ctx.beginPath(pos_x, pos_y, pos_x+tile_size, pos_y+tile_size);
-	ctx.arc(pos_x+tile_size/2, pos_y+tile_size/2, tile_size/4, 0, 2*Math.PI);
-	ctx.fill();
+	ctx.fillRect(pos_x, pos_y, tile_size, tile_size);
+	ctx.strokeStyle = color_mazeback;
+	ctx.lineWidth = Math.max(1, tile_stroke);
+	ctx.strokeRect(
+		pos_x + tile_stroke / 2,
+		pos_y + tile_stroke / 2,
+		tile_size - tile_stroke,
+		tile_size - tile_stroke
+	);
 }
 
 function drawMoveTile(x, y) {
@@ -448,29 +572,140 @@ function pruneSouth() {
 }
 
 function startCameraAnim() {
-	if (cameraAnim) {
-		cancelAnimationFrame(cameraAnim);
-	}
 	const from = cameraY;
 	const to = cameraTargetY;
 	if (from === to) {
+		cameraAnim = null;
 		return;
 	}
-	const t0 = performance.now();
-	function step(now) {
-		const t = Math.min(1, (now - t0) / CAMERA_ANIM_MS);
-		const eased = 1 - (1 - t) * (1 - t);
-		cameraY = from + (to - from) * eased;
-		drawState();
-		if (t < 1) {
-			cameraAnim = requestAnimationFrame(step);
-			return;
-		}
-		cameraY = to;
-		cameraAnim = null;
-		drawState();
+	cameraAnim = { from, to, t0: performance.now() };
+	startRenderLoop();
+}
+
+function updateCamera(now) {
+	if (!cameraAnim) {
+		return;
 	}
-	cameraAnim = requestAnimationFrame(step);
+	const t = Math.min(1, (now - cameraAnim.t0) / CAMERA_ANIM_MS);
+	const eased = 1 - (1 - t) * (1 - t);
+	cameraY = cameraAnim.from + (cameraAnim.to - cameraAnim.from) * eased;
+	if (t >= 1) {
+		cameraY = cameraAnim.to;
+		cameraAnim = null;
+	}
+}
+
+function tickPhase(now) {
+	if (!lastTickAt) {
+		return 0;
+	}
+	return Math.min(1, (now - lastTickAt) / tick_length);
+}
+
+function updateMetronome(now) {
+	const fill = document.getElementById("tick-fill");
+	const beat = document.getElementById("tick-beat");
+	const clickMark = document.getElementById("tick-click");
+	const phase = session_active ? tickPhase(now) : 0;
+	const mobile = window.innerWidth <= 720;
+	if (fill) {
+		fill.style.transform = mobile ? `scaleX(${phase})` : `scaleY(${phase})`;
+	}
+	if (beat) {
+		beat.textContent = String(tickBeat || 1);
+		const sinceTick = lastTickAt ? now - lastTickAt : 9999;
+		beat.classList.toggle("is-stall", Boolean(lastTickStalled && sinceTick < 180));
+		beat.classList.toggle("is-pulse", Boolean(!lastTickStalled && session_active && sinceTick < 140));
+	}
+	if (clickMark) {
+		if (lastClickPhase == null) {
+			clickMark.hidden = true;
+		} else {
+			clickMark.hidden = false;
+			if (mobile) {
+				clickMark.style.left = `${lastClickPhase * 100}%`;
+				clickMark.style.bottom = "";
+				clickMark.style.top = "";
+			} else {
+				clickMark.style.bottom = `${lastClickPhase * 100}%`;
+				clickMark.style.left = "";
+				clickMark.style.top = "";
+			}
+		}
+	}
+}
+
+function spawnFloat(tileX, tileY, text, color) {
+	floatingTexts.push({
+		x: tileX,
+		y: tileY,
+		text,
+		color,
+		born: performance.now(),
+	});
+}
+
+function drawFloatingTexts(now) {
+	if (!floatingTexts.length) {
+		return;
+	}
+	ctx.textAlign = "center";
+	ctx.lineWidth = Math.max(2, solv_fontsize / 3);
+	ctx.font = `bold ${Math.max(11, solv_fontsize * 0.95)}px ${solv_font}`;
+	const keep = [];
+	for (let i = 0; i < floatingTexts.length; i++) {
+		const item = floatingTexts[i];
+		const t = (now - item.born) / FLOAT_LIFE_MS;
+		if (t >= 1) {
+			continue;
+		}
+		keep.push(item);
+		const rise = t * tile_size * 0.55;
+		let x = tileScreenX(item.x) + tile_size * 0.78;
+		let y = tileScreenY(item.y) + tile_size * 0.28 - rise;
+		x = Math.max(tile_size * 0.4, Math.min(canvas.width - tile_size * 0.4, x));
+		y = Math.max(solv_fontsize, Math.min(canvas.height - 4, y));
+		ctx.globalAlpha = 1 - t;
+		ctx.strokeStyle = "black";
+		ctx.fillStyle = item.color;
+		ctx.strokeText(item.text, x, y);
+		ctx.fillText(item.text, x, y);
+	}
+	ctx.globalAlpha = 1;
+	floatingTexts = keep;
+}
+
+function needsRenderLoop() {
+	return Boolean(session_active || cameraAnim || floatingTexts.length);
+}
+
+function startRenderLoop() {
+	if (renderLoopId) {
+		return;
+	}
+	renderLoopId = requestAnimationFrame(renderLoop);
+}
+
+function stopRenderLoopIfIdle() {
+	if (needsRenderLoop()) {
+		return;
+	}
+	if (renderLoopId) {
+		cancelAnimationFrame(renderLoopId);
+		renderLoopId = null;
+	}
+}
+
+function renderLoop(now) {
+	renderLoopId = null;
+	updateCamera(now);
+	updateMetronome(now);
+	drawState();
+	if (needsRenderLoop()) {
+		renderLoopId = requestAnimationFrame(renderLoop);
+		return;
+	}
+	updateMetronome(now);
 }
 
 function maybeAdvanceMaze() {
@@ -634,6 +869,7 @@ function drawEndGame() {
 	connectPoints(optimal_halftickpos, color_linesolv, 1);
 	connectPoints(path_taken, color_lineplay, 1);
 	drawPassedTiles();
+	drawstalledTiles();
 	drawSolutionMoves();
 	drawUserMoves();
 	drawScore();
@@ -847,6 +1083,23 @@ function applySeedInput() {
 	reset();
 }
 
+function isWastedClick(clickedTile) {
+	if (!hasClickedInRun) {
+		return false;
+	}
+	if (clickedTile.x == targeted_tile.x && clickedTile.y == targeted_tile.y) {
+		return true;
+	}
+	if (
+		Number.isInteger(player_position.x) &&
+		clickedTile.x == player_position.x &&
+		clickedTile.y == player_position.y
+	) {
+		return true;
+	}
+	return Number.isInteger(player_position.y) && clickedTile.y > player_position.y;
+}
+
 function getPassedTiles(previous, target) {
 	let current = new Point(previous.x, previous.y);
 	let result = new Array();
@@ -871,13 +1124,18 @@ function getPassedTiles(previous, target) {
 }
 
 canvas.addEventListener('mousedown', function (event) {
+	ensureAudio();
 	if (infiniteFinished) {
 		return;
 	}
 	if (moves.length == 0 && !session_active) {
 		session_active = true;
 		player_position = new Point(start_pos.x, start_pos.y + 1); // start off-screen, 1 tile below first maze tile
+		lastTickAt = performance.now();
+		tickBeat = 0;
+		lastTickStalled = false;
 		timerTick = setInterval(gameTick, tick_length);
+		startRenderLoop();
 		applyModeUi();
 	}
 	if (!isInfinite()) {
@@ -886,7 +1144,32 @@ canvas.addEventListener('mousedown', function (event) {
 		}
 	}
 	let clickedTile = getTileClicked(event);
+	const wastedClick = isWastedClick(clickedTile);
 	targeted_tile = new Point(clickedTile.x, clickedTile.y);
+	if (wastedClick) {
+		playClickSound(true);
+		startRenderLoop();
+		drawState();
+		return;
+	}
+	const lost = stallsSinceLastClick;
+	if (!hasClickedInRun) {
+		hasClickedInRun = true;
+		spawnFloat(clickedTile.x, clickedTile.y, "START", "#fff6a8");
+		playClickSound(false);
+	} else if (lost <= 0) {
+		spawnFloat(clickedTile.x, clickedTile.y, "0t", "#3cff3c");
+		playClickSound(false);
+	} else if (lost === 1) {
+		spawnFloat(clickedTile.x, clickedTile.y, "-1t", "#ffff00");
+		playClickSound(true);
+	} else {
+		spawnFloat(clickedTile.x, clickedTile.y, `-${lost}t`, "#ff4a3c");
+		playClickSound(true);
+	}
+	stallsSinceLastClick = 0;
+	lastClickPhase = lastTickAt ? Math.min(1, (performance.now() - lastTickAt) / tick_length) : 0;
+	startRenderLoop();
 	drawState();
 });
 
@@ -949,8 +1232,8 @@ function drawState() {
 		return;
 	}
 	drawMaze();
-	drawstalledTiles();
 	drawPassedTiles();
+	drawstalledTiles();
 	drawMoves();
 	const atTarget = player_position.x == targeted_tile.x && player_position.y == targeted_tile.y;
 	const tobDone = !isInfinite() && player_position.y <= 0;
@@ -965,6 +1248,7 @@ function drawState() {
 	}
 	if (isReview()) {
 		drawEndGame();
+		updateMetronome(performance.now());
 		return;
 	}
 	if (isInfinite() && session_active && !infiniteFinished) {
@@ -973,17 +1257,21 @@ function drawState() {
 	if (isInfinite() && infiniteFinished) {
 		drawTimeUp();
 	}
+	updateMetronome(performance.now());
+	drawFloatingTexts(performance.now());
 }
 
 function showSolution() {
 	if (isInfinite()) {
 		return;
 	}
+	floatingTexts = [];
 	drawMaze();
-	drawstalledTiles();
 	drawPassedTiles();
+	drawstalledTiles();
 	drawMoves();
 	drawEndGame();
+	updateMetronome(performance.now());
 }
 
 function readBest() {
@@ -1205,15 +1493,18 @@ function endInfiniteRun(endedEarly) {
 	infiniteEndedEarly = Boolean(endedEarly);
 	clearInterval(timerTick);
 	if (cameraAnim) {
-		cancelAnimationFrame(cameraAnim);
 		cameraAnim = null;
 		cameraY = cameraTargetY;
+	}
+	if (!endedEarly) {
+		playFailSound();
 	}
 	saveBestIfBetter();
 	writePar();
 	applyModeUi();
 	writeTime();
 	drawState();
+	startRenderLoop();
 }
 
 function enterReview() {
@@ -1222,9 +1513,9 @@ function enterReview() {
 	}
 	reviewMode = true;
 	if (cameraAnim) {
-		cancelAnimationFrame(cameraAnim);
 		cameraAnim = null;
 	}
+	floatingTexts = [];
 	pathWeightingWorld();
 	const finishY = Number.isInteger(player_position.y) ? player_position.y : worldNorthY;
 	solveMazeWorld(finishY);
@@ -1237,6 +1528,9 @@ function enterReview() {
 }
 
 function gameTick() {
+	lastTickAt = performance.now();
+	tickBeat = (tickBeat % 4) + 1;
+	lastTickStalled = false;
 	if (!isInfinite()) {
 		if (tornado_active || player_position.y <= maze_height - tornado_row) {
 			tornado_active = true;
@@ -1245,15 +1539,26 @@ function gameTick() {
 	}
 	if ((player_position.x == targeted_tile.x && player_position.y == targeted_tile.y)) {
 		ticks_stalled += 1;
+		stallsSinceLastClick += 1;
+		lastTickStalled = true;
 		stalled_tiles.push(new Point(player_position.x, player_position.y));
+		playStallSound();
+	} else {
+		playTickSound();
 	}
 	ticks += 1;
 	let new_tiles = getPassedTiles(player_position, targeted_tile);
+	let steppedOffPath = false;
 	for (let i = 0; i < new_tiles.length; i++) {
 		path_taken.push(new_tiles[i]);
 		if (isPath(new_tiles[i].x, new_tiles[i].y)) {
 			tiles_on_path += 1;
+		} else {
+			steppedOffPath = true;
 		}
+	}
+	if (steppedOffPath) {
+		playDamageSound();
 	}
 	if (new_tiles.length > 0) {
 		moves.push(new_tiles[new_tiles.length - 1]);
@@ -1267,6 +1572,13 @@ function gameTick() {
 		if (player_position.y <= 0 || (player_position.x == tornado_position.x && player_position.y == tornado_position.y)) {
 			session_active = false;
 			clearInterval(timerTick);
+			const caught = player_position.x == tornado_position.x && player_position.y == tornado_position.y;
+			const skippedStart = moves.length > 0 && moves[0].y != maze_height - 1;
+			if (caught || team_damaged || skippedStart) {
+				playFailSound();
+			} else {
+				playFinishSound();
+			}
 		}
 	} else {
 		const limit = durationMs();
@@ -1276,6 +1588,7 @@ function gameTick() {
 		}
 	}
 	writeTime();
+	startRenderLoop();
 	
 	// Testing time between ticks (on my PC varies from 590-610 ms, which is actually better than OSRS servers)
 	// if (time_a) {
@@ -1323,18 +1636,27 @@ function resetvars() {
 		mazeHost.classList.remove("sote__maze--review");
 	}
 	clearInterval(timerTick);
-	if (cameraAnim) {
-		cancelAnimationFrame(cameraAnim);
-		cameraAnim = null;
+	cameraAnim = null;
+	if (renderLoopId) {
+		cancelAnimationFrame(renderLoopId);
+		renderLoopId = null;
 	}
 	cameraY = 0;
 	cameraTargetY = 0;
+	lastTickAt = 0;
+	tickBeat = 0;
+	lastTickStalled = false;
+	lastClickPhase = null;
+	stallsSinceLastClick = 0;
+	hasClickedInRun = false;
+	floatingTexts = [];
 	moves = new Array();
 	tornado_position = new Point();
 	player_position = new Point();
 	targeted_tile = new Point();
 	path_taken = new Array();
 	path_coordinates = new Array();
+	updateMetronome(performance.now());
 }
 
 function newSession() {
@@ -1405,6 +1727,18 @@ function bindUi() {
 	document.getElementById("btn-solution").addEventListener("click", showSolution);
 	document.getElementById("btn-instructions").addEventListener("click", showInstructions);
 	document.getElementById("btn-about").addEventListener("click", showAbout);
+	document.getElementById("btn-sfx").addEventListener("click", () => {
+		ensureAudio();
+		sfxEnabled = !sfxEnabled;
+		writeAudioPrefs();
+		syncAudioToggles();
+	});
+	document.getElementById("btn-tick-audio").addEventListener("click", () => {
+		ensureAudio();
+		tickAudioEnabled = !tickAudioEnabled;
+		writeAudioPrefs();
+		syncAudioToggles();
+	});
 	document.getElementById("mode-select").addEventListener("change", (event) => {
 		setPlayMode(event.target.value);
 	});
@@ -1460,12 +1794,26 @@ var cameraAnim;
 var worldNorthY;
 var worldSouthY;
 var infinitePathX;
+var lastTickAt;
+var tickBeat;
+var lastTickStalled;
+var lastClickPhase;
+var stallsSinceLastClick;
+var hasClickedInRun;
+var floatingTexts;
+var renderLoopId;
+var sfxEnabled;
+var tickAudioEnabled;
+var audioCtx;
 
 // var time_a;
 // var time_b;
 
+readAudioPrefs();
 readUrlState();
 bindUi();
+syncAudioToggles();
 newSession();
 resize();
 requestAnimationFrame(resize);
+updateMetronome(performance.now());

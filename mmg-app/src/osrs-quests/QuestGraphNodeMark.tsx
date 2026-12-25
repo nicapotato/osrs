@@ -77,6 +77,9 @@ type Props = {
   onPointerDown?: (event: PointerEvent<SVGGElement>) => void;
   onPointerMove?: (event: PointerEvent<SVGGElement>) => void;
   onPointerUp?: (event: PointerEvent<SVGGElement>) => void;
+  onPointerCancel?: (event: PointerEvent<SVGGElement>) => void;
+  externalPrereqCount?: number;
+  inspectText?: string;
 };
 
 export function QuestGraphNodeMark({
@@ -93,16 +96,20 @@ export function QuestGraphNodeMark({
   onPointerDown,
   onPointerMove,
   onPointerUp,
+  onPointerCancel,
+  externalPrereqCount = 0,
+  inspectText,
 }: Props) {
   const network = variant === "network";
   const showChain = !network && isCompletableNode(node) && Boolean(node.series);
   const seriesIcon = network && isCompletableNode(node) ? seriesIconUrl(node.series) : null;
   const stripe = showChain ? 8 : 0;
-  const hasSkillIcon = node.category === "skill" && Boolean(node.skill_key);
-  const iconSize = 16;
+  const compactSkill = node.category === "skill";
+  const hasSkillIcon = compactSkill && Boolean(node.skill_key);
+  const iconSize = compactSkill ? 16 : 16;
   const leftIcon = hasSkillIcon || Boolean(seriesIcon) || (network && isCompletableNode(node) && Boolean(node.series));
   const textX = stripe + (leftIcon ? 26 : 8);
-  const badgeW = node.skillReq ? (node.skillReq.levelText.length > 3 ? 40 : 30) : 0;
+  const badgeW = !compactSkill && node.skillReq ? (node.skillReq.levelText.length > 3 ? 40 : 30) : 0;
   const textMax = Math.max(8, Math.floor((node.width - textX - badgeW - 8) / 6.4));
   const title = truncateLabel(node.label, textMax);
   const subtitle = truncateLabel(nodeSubtitle(node), textMax + 2);
@@ -137,6 +144,7 @@ export function QuestGraphNodeMark({
       }}
       onPointerMove={(event) => onPointerMove?.(event)}
       onPointerUp={(event) => onPointerUp?.(event)}
+      onPointerCancel={(event) => onPointerCancel?.(event)}
       onContextMenu={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -157,10 +165,17 @@ export function QuestGraphNodeMark({
       }}
     >
       <title>
-        {node.label}
-        {node.skillReq ? ` · level ${node.skillReq.levelText}` : ""}
-        {node.series ? ` · ${node.series}` : ""}
-        {node.difficulty ? ` · ${node.difficulty}` : ""}
+        {inspectText ??
+          [
+            node.label,
+            node.skillReq ? `level ${node.skillReq.levelText}` : "",
+            node.skillReq?.boostable ? "boostable" : "",
+            node.series ?? "",
+            node.difficulty ?? "",
+            externalPrereqCount > 0 ? `${externalPrereqCount} other prerequisite${externalPrereqCount === 1 ? "" : "s"}` : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
       </title>
       <clipPath id={clipId}>
         <rect width={node.width} height={node.height} rx={radius} />
@@ -182,7 +197,24 @@ export function QuestGraphNodeMark({
         stroke={isHighlight ? "#c45c12" : isNeighbor ? "#c45c12" : isFocus ? "#7b4f17" : statusStroke(status)}
         strokeWidth={isHighlight ? 3.8 : isNeighbor ? 2.5 : isFocus ? 2.6 : 1.7}
       />
-      {hasSkillIcon && node.skill_key ? (
+      {compactSkill && node.skill_key ? (
+        <>
+          <image
+            href={skillIconUrl(node.skill_key)}
+            x={6}
+            y={(node.height - iconSize) / 2}
+            width={iconSize}
+            height={iconSize}
+          />
+          <text
+            x={28}
+            y={node.height / 2 + 4}
+            className="osrs-quest__node-skill-level"
+          >
+            {node.skillReq?.levelText ?? ""}
+          </text>
+        </>
+      ) : hasSkillIcon && node.skill_key ? (
         <image
           href={skillIconUrl(node.skill_key)}
           x={stripe + 6}
@@ -203,15 +235,25 @@ export function QuestGraphNodeMark({
           fill={seriesColor(node.series)}
         />
       ) : null}
-      <text className="osrs-quest__node-label">
-        <tspan x={textX} y={19}>
-          {title}
-        </tspan>
-        <tspan x={textX} y={35} className="osrs-quest__node-sub">
-          {subtitle}
-        </tspan>
-      </text>
-      {node.skillReq ? (
+      {compactSkill ? null : (
+        <text className="osrs-quest__node-label">
+          <tspan x={textX} y={19}>
+            {title}
+          </tspan>
+          <tspan x={textX} y={35} className="osrs-quest__node-sub">
+            {subtitle}
+          </tspan>
+        </text>
+      )}
+      {externalPrereqCount > 0 && !compactSkill ? (
+        <g transform={`translate(${node.width - 22}, -8)`}>
+          <circle cx={10} cy={10} r={10} className="osrs-quest__node-prereq" />
+          <text x={10} y={14} textAnchor="middle" className="osrs-quest__node-prereq-text">
+            {externalPrereqCount}
+          </text>
+        </g>
+      ) : null}
+      {!compactSkill && node.skillReq ? (
         <g transform={`translate(${node.width - badgeW - 5},${(node.height - 28) / 2})`}>
           <rect width={badgeW} height={28} rx={6} className="osrs-quest__node-level" />
           <text x={badgeW / 2} y={19} textAnchor="middle" className="osrs-quest__node-level-text">

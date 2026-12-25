@@ -29,6 +29,9 @@ export type QuestGraphNode = {
   quest_number?: number | null;
   skill_key?: string;
   resource_key?: string;
+  requirements_source?: string;
+  requirements_complete?: boolean;
+  requirements_notes?: string[];
 };
 
 export type QuestGraphEdge = {
@@ -60,8 +63,12 @@ export type MembersFilter = "all" | "members" | "f2p";
 
 export type QuestNetworkView = "pack" | "force" | "heatmap";
 
-export type HeatmapColumnMode = "series" | "difficulty";
+export type HeatmapColumnMode = "series" | "difficulty" | "quest";
 
-export type HeatmapMetric = "quests" | "maxLevel" | "sumLevel";
+export type HeatmapMetric = "maxLevel";
 
-export type HeatmapSort = "name" | "quests" | "levelSum" | "difficulty";
+export type HeatmapSort = "name" | "maxLevel" | "difficulty";
+
+export type GapMetric = "xp" | "levels";
+
+export type DiaryTier = "easy" | "medium" | "hard" | "elite";

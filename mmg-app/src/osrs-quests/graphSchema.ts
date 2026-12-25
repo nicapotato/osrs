@@ -52,6 +52,11 @@ function parseNode(raw: unknown, index: number): QuestGraphNode {
     quest_number: typeof raw.quest_number === "number" ? raw.quest_number : null,
     skill_key: typeof raw.skill_key === "string" ? raw.skill_key : undefined,
     resource_key: typeof raw.resource_key === "string" ? raw.resource_key : undefined,
+    requirements_source: typeof raw.requirements_source === "string" ? raw.requirements_source : undefined,
+    requirements_complete: typeof raw.requirements_complete === "boolean" ? raw.requirements_complete : undefined,
+    requirements_notes: Array.isArray(raw.requirements_notes)
+      ? raw.requirements_notes.filter((note): note is string => typeof note === "string")
+      : undefined,
   };
 }
 

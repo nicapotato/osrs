@@ -36,9 +36,9 @@ export function QuestGraphLegend({
           <span className="osrs-quest__legend-heading">Quest chain</span>
           {variant === "heatmap" ? (
             <ul>
-              <li>Columns are storylines (plus Diaries / Standalone / Miniquests) or difficulty bands</li>
-              <li>Sort columns by name, quest count, summed skill levels, or hardest quest in the group</li>
-              <li>Sort skill rows by name, how many quests need them, or summed required levels</li>
+              <li>Columns are quests, storylines, or difficulty bands</li>
+              <li>Each cell is the highest required level for that skill, including prerequisite quests</li>
+              <li>Max needed is the highest level across the current selection</li>
             </ul>
           ) : (
           <ul>
@@ -91,9 +91,9 @@ export function QuestGraphLegend({
             </ul>
           ) : variant === "heatmap" ? (
             <ul>
-              <li>Cell value is quest count, the highest required level, or the sum of required levels</li>
-              <li>Darker green is a heavier tax on that skill × column</li>
-              <li>Σ is the row or column total on the same metric</li>
+              <li>Numbers are absolute required levels, not quest counts</li>
+              <li>Without a character, darker green means a higher required level</li>
+              <li>With a character, green means the requirement is met and warmer cells are larger level gaps</li>
             </ul>
           ) : (
             <ul>
@@ -111,8 +111,9 @@ export function QuestGraphLegend({
               </li>
               {variant === "network" ? (
                 <>
-                  <li>Skills share a green hull so level nodes sit together</li>
-                  <li>The number on a dashed line is the required skill level</li>
+                  <li>Prerequisites sit below the quests they unlock; arrows point upward</li>
+                  <li>Skill chips show an icon and the required level</li>
+                  <li>A numbered badge counts prerequisites outside the current storyline</li>
                 </>
               ) : null}
             </ul>

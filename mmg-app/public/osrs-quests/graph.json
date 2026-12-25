@@ -3,8 +3,41 @@
   "source": {
     "questreq_page": "Module:Questreq/data",
     "quest_list_page": "Quests/List",
-    "fetched_at": "2026-09-08T13:56:43.355421+00:00",
-    "license": "CC BY-NC-SA 3.0 (oldschool.runescape.wiki)"
+    "fetched_at": "2026-12-25T00:29:12.443268+00:00",
+    "license": "CC BY-NC-SA 3.0 (oldschool.runescape.wiki)",
+    "supplemented": [
+      "Mudfoot's Big Adventure",
+      "The Ides of Milk",
+      "Land of the Goblins",
+      "Beneath Cursed Sands",
+      "Sleeping Giants",
+      "The Blood Moon Rises",
+      "The Final Dawn",
+      "Pandemonium",
+      "Prying Times",
+      "Current Affairs",
+      "Troubled Tortugans",
+      "The Red Reef",
+      "Shadows of Custodia",
+      "Scrambled!",
+      "The Graveyard",
+      "Fallen From Grace",
+      "A Ruff Situation",
+      "Crab Quest",
+      "The Writing's on the Wall",
+      "A Shell of a Friend",
+      "The Birds and the Wasps",
+      "A New Leaf",
+      "Rag and Bone Man III",
+      "Vale Totems",
+      "The Fractured Archive",
+      "Architectural Alliance"
+    ],
+    "unresolved": [
+      "A New Leaf",
+      "Architectural Alliance",
+      "Prying Times"
+    ]
   },
   "nodes": [
     {
@@ -176,19 +209,6 @@
       "quest_number": null
     },
     {
-      "id": "quest:daddy-s-home",
-      "label": "Daddy's Home",
-      "category": "miniquest",
-      "quest_key": "Daddy's Home",
-      "wiki_slug": "Daddy's_Home",
-      "difficulty": "Novice",
-      "length": "Short",
-      "series": null,
-      "series_index": null,
-      "members": null,
-      "quest_number": null
-    },
-    {
       "id": "quest:enter-the-abyss",
       "label": "Enter the Abyss",
       "category": "miniquest",
@@ -332,6 +352,21 @@
       "quest_number": null
     },
     {
+      "id": "quest:the-fractured-archive",
+      "label": "The Fractured Archive",
+      "category": "miniquest",
+      "quest_key": "The Fractured Archive",
+      "wiki_slug": "The_Fractured_Archive_(miniquest)",
+      "difficulty": "Grandmaster",
+      "length": "Medium",
+      "series": null,
+      "series_index": null,
+      "members": null,
+      "quest_number": null,
+      "requirements_source": "The Fractured Archive (miniquest)",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:the-frozen-door",
       "label": "The Frozen Door",
       "category": "miniquest",
@@ -358,6 +393,24 @@
       "quest_number": null
     },
     {
+      "id": "quest:vale-totems",
+      "label": "Vale Totems",
+      "category": "miniquest",
+      "quest_key": "Vale Totems",
+      "wiki_slug": "Vale_Totems_(miniquest)",
+      "difficulty": "Novice",
+      "length": "Very Short",
+      "series": null,
+      "series_index": null,
+      "members": null,
+      "quest_number": null,
+      "requirements_source": "Vale Totems (miniquest)",
+      "requirements_complete": true,
+      "requirements_notes": [
+        "Ironman alternatives or extra gates are listed on the wiki page"
+      ]
+    },
+    {
       "id": "quest:a-kingdom-divided",
       "label": "A Kingdom Divided",
       "category": "quest",
@@ -369,6 +422,24 @@
       "series_index": "4",
       "members": true,
       "quest_number": 150.0
+    },
+    {
+      "id": "quest:a-new-leaf",
+      "label": "A New Leaf",
+      "category": "quest",
+      "quest_key": "A New Leaf",
+      "wiki_slug": "A_New_Leaf",
+      "difficulty": "Intermediate",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 190.0,
+      "requirements_source": "A New Leaf",
+      "requirements_complete": false,
+      "requirements_notes": [
+        "Have completed at least one farming contract"
+      ]
     },
     {
       "id": "quest:a-night-at-the-theatre",
@@ -395,6 +466,36 @@
       "series_index": null,
       "members": true,
       "quest_number": 146.0
+    },
+    {
+      "id": "quest:a-ruff-situation",
+      "label": "A Ruff Situation",
+      "category": "quest",
+      "quest_key": "A Ruff Situation",
+      "wiki_slug": "A_Ruff_Situation",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 183.0,
+      "requirements_source": "A Ruff Situation",
+      "requirements_complete": true
+    },
+    {
+      "id": "quest:a-shell-of-a-friend",
+      "label": "A Shell of a Friend",
+      "category": "quest",
+      "quest_key": "A Shell of a Friend",
+      "wiki_slug": "A_Shell_of_a_Friend",
+      "difficulty": "Intermediate",
+      "length": "Very Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 189.0,
+      "requirements_source": "A Shell of a Friend",
+      "requirements_complete": true
     },
     {
       "id": "quest:a-soul-s-bane",
@@ -472,7 +573,12 @@
       "series": null,
       "series_index": null,
       "members": null,
-      "quest_number": null
+      "quest_number": null,
+      "requirements_source": "Architectural Alliance",
+      "requirements_complete": false,
+      "requirements_notes": [
+        "Various skills depending on the [[favour]] activities done"
+      ]
     },
     {
       "id": "quest:at-first-light",
@@ -576,7 +682,9 @@
       "series": "Kharidian",
       "series_index": "4",
       "members": true,
-      "quest_number": 153.0
+      "quest_number": 153.0,
+      "requirements_source": "Beneath Cursed Sands",
+      "requirements_complete": true
     },
     {
       "id": "quest:between-a-rock",
@@ -735,6 +843,21 @@
       "quest_number": 1.0
     },
     {
+      "id": "quest:crab-quest",
+      "label": "Crab Quest",
+      "category": "quest",
+      "quest_key": "Crab Quest",
+      "wiki_slug": "Crab_Quest",
+      "difficulty": "Intermediate",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 184.0,
+      "requirements_source": "Crab Quest",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:creature-of-fenkenstrain",
       "label": "Creature of Fenkenstrain",
       "category": "quest",
@@ -746,6 +869,34 @@
       "series_index": null,
       "members": true,
       "quest_number": 69.0
+    },
+    {
+      "id": "quest:current-affairs",
+      "label": "Current Affairs",
+      "category": "quest",
+      "quest_key": "Current Affairs",
+      "wiki_slug": "Current_Affairs",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 177.0,
+      "requirements_source": "Current Affairs",
+      "requirements_complete": true
+    },
+    {
+      "id": "quest:daddy-s-home",
+      "label": "Daddy's Home",
+      "category": "quest",
+      "quest_key": "Daddy's Home",
+      "wiki_slug": "Daddy's_Home",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 185.0
     },
     {
       "id": "quest:darkness-of-hallowvale",
@@ -1073,6 +1224,21 @@
       "quest_number": 107.0
     },
     {
+      "id": "quest:fallen-from-grace",
+      "label": "Fallen From Grace",
+      "category": "quest",
+      "quest_key": "Fallen From Grace",
+      "wiki_slug": "Fallen_From_Grace",
+      "difficulty": "Experienced",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 182.0,
+      "requirements_source": "Fallen From Grace",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:family-crest",
       "label": "Family Crest",
       "category": "quest",
@@ -1369,7 +1535,12 @@
       "series": "Dorgeshuun",
       "series_index": "4",
       "members": true,
-      "quest_number": 151.0
+      "quest_number": 151.0,
+      "requirements_source": "Land of the Goblins",
+      "requirements_complete": true,
+      "requirements_notes": [
+        "Ironman alternatives or extra gates are listed on the wiki page"
+      ]
     },
     {
       "id": "quest:legends-quest",
@@ -1554,6 +1725,21 @@
       "quest_number": 89.0
     },
     {
+      "id": "quest:mudfoot-s-big-adventure",
+      "label": "Mudfoot's Big Adventure",
+      "category": "quest",
+      "quest_key": "Mudfoot's Big Adventure",
+      "wiki_slug": "Mudfoot's_Big_Adventure",
+      "difficulty": "Novice",
+      "length": "Very Short",
+      "series": null,
+      "series_index": null,
+      "members": false,
+      "quest_number": 186.0,
+      "requirements_source": "Mudfoot's Big Adventure",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:murder-mystery",
       "label": "Murder Mystery",
       "category": "quest",
@@ -1645,6 +1831,21 @@
       "quest_number": 72.0
     },
     {
+      "id": "quest:pandemonium",
+      "label": "Pandemonium",
+      "category": "quest",
+      "quest_key": "Pandemonium",
+      "wiki_slug": "Pandemonium",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 175.0,
+      "requirements_source": "Pandemonium",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:perilous-moons",
       "label": "Perilous Moons",
       "category": "quest",
@@ -1710,6 +1911,25 @@
       "quest_number": 10.0
     },
     {
+      "id": "quest:prying-times",
+      "label": "Prying Times",
+      "category": "quest",
+      "quest_key": "Prying Times",
+      "wiki_slug": "Prying_Times",
+      "difficulty": "Intermediate",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 176.0,
+      "requirements_source": "Prying Times",
+      "requirements_complete": false,
+      "requirements_notes": [
+        "One open [[Sailing#Port_tasks|port task]] slot",
+        "Ironman alternatives or extra gates are listed on the wiki page"
+      ]
+    },
+    {
       "id": "quest:rag-and-bone-man-i",
       "label": "Rag and Bone Man I",
       "category": "quest",
@@ -1734,6 +1954,21 @@
       "series_index": "2",
       "members": true,
       "quest_number": 131.0
+    },
+    {
+      "id": "quest:rag-and-bone-man-iii",
+      "label": "Rag and Bone Man III",
+      "category": "quest",
+      "quest_key": "Rag and Bone Man III",
+      "wiki_slug": "Rag_and_Bone_Man_III",
+      "difficulty": "Experienced",
+      "length": "Medium",
+      "series": "Rag and Bone Man",
+      "series_index": "3",
+      "members": true,
+      "quest_number": 191.0,
+      "requirements_source": "Rag and Bone Man III",
+      "requirements_complete": true
     },
     {
       "id": "quest:ratcatchers",
@@ -2022,6 +2257,21 @@
       "quest_number": 23.0
     },
     {
+      "id": "quest:scrambled",
+      "label": "Scrambled!",
+      "category": "quest",
+      "quest_key": "Scrambled!",
+      "wiki_slug": "Scrambled!",
+      "difficulty": "Intermediate",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 173.0,
+      "requirements_source": "Scrambled!",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:sea-slug",
       "label": "Sea Slug",
       "category": "quest",
@@ -2072,6 +2322,24 @@
       "series_index": "2",
       "members": true,
       "quest_number": 91.0
+    },
+    {
+      "id": "quest:shadows-of-custodia",
+      "label": "Shadows of Custodia",
+      "category": "quest",
+      "quest_key": "Shadows of Custodia",
+      "wiki_slug": "Shadows_of_Custodia",
+      "difficulty": "Experienced",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 172.0,
+      "requirements_source": "Shadows of Custodia",
+      "requirements_complete": true,
+      "requirements_notes": [
+        "Ironman alternatives or extra gates are listed on the wiki page"
+      ]
     },
     {
       "id": "quest:sheep-herder",
@@ -2137,6 +2405,24 @@
       "series_index": "5",
       "members": true,
       "quest_number": 145.0
+    },
+    {
+      "id": "quest:sleeping-giants",
+      "label": "Sleeping Giants",
+      "category": "quest",
+      "quest_key": "Sleeping Giants",
+      "wiki_slug": "Sleeping_Giants",
+      "difficulty": "Intermediate",
+      "length": "Very Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 154.0,
+      "requirements_source": "Sleeping Giants",
+      "requirements_complete": true,
+      "requirements_notes": [
+        "Ironman alternatives or extra gates are listed on the wiki page"
+      ]
     },
     {
       "id": "quest:song-of-the-elves",
@@ -2256,6 +2542,36 @@
       "quest_number": 141.0
     },
     {
+      "id": "quest:the-birds-and-the-wasps",
+      "label": "The Birds and the Wasps",
+      "category": "quest",
+      "quest_key": "The Birds and the Wasps",
+      "wiki_slug": "The_Birds_and_the_Wasps",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": true,
+      "quest_number": 188.0,
+      "requirements_source": "The Birds and the Wasps",
+      "requirements_complete": true
+    },
+    {
+      "id": "quest:the-blood-moon-rises",
+      "label": "The Blood Moon Rises",
+      "category": "quest",
+      "quest_key": "The Blood Moon Rises",
+      "wiki_slug": "The_Blood_Moon_Rises",
+      "difficulty": "Grandmaster",
+      "length": "Very Long",
+      "series": "Myreque",
+      "series_index": "6",
+      "members": true,
+      "quest_number": 181.0,
+      "requirements_source": "The Blood Moon Rises",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:the-corsair-curse",
       "label": "The Corsair Curse",
       "category": "quest",
@@ -2332,6 +2648,21 @@
       "series_index": null,
       "members": true,
       "quest_number": 75.0
+    },
+    {
+      "id": "quest:the-final-dawn",
+      "label": "The Final Dawn",
+      "category": "quest",
+      "quest_key": "The Final Dawn",
+      "wiki_slug": "The_Final_Dawn",
+      "difficulty": "Master",
+      "length": "Long",
+      "series": "Twilight Emissaries",
+      "series_index": "4",
+      "members": true,
+      "quest_number": 171.0,
+      "requirements_source": "The Final Dawn",
+      "requirements_complete": true
     },
     {
       "id": "quest:the-forsaken-tower",
@@ -2438,6 +2769,21 @@
       "quest_number": 40.0
     },
     {
+      "id": "quest:the-graveyard",
+      "label": "The Graveyard",
+      "category": "quest",
+      "quest_key": "The Graveyard",
+      "wiki_slug": "The_Graveyard",
+      "difficulty": "Master",
+      "length": "Medium",
+      "series": "Fremennik",
+      "series_index": "5",
+      "members": true,
+      "quest_number": 192.0,
+      "requirements_source": "The Graveyard",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:the-great-brain-robbery",
       "label": "The Great Brain Robbery",
       "category": "quest",
@@ -2475,6 +2821,21 @@
       "series_index": "3",
       "members": true,
       "quest_number": 166.0
+    },
+    {
+      "id": "quest:the-ides-of-milk",
+      "label": "The Ides of Milk",
+      "category": "quest",
+      "quest_key": "The Ides of Milk",
+      "wiki_slug": "The_Ides_of_Milk",
+      "difficulty": "Novice",
+      "length": "Short",
+      "series": null,
+      "series_index": null,
+      "members": false,
+      "quest_number": 179.0,
+      "requirements_source": "The Ides of Milk",
+      "requirements_complete": true
     },
     {
       "id": "quest:the-knight-s-sword",
@@ -2529,6 +2890,21 @@
       "quest_number": 133.0
     },
     {
+      "id": "quest:the-red-reef",
+      "label": "The Red Reef",
+      "category": "quest",
+      "quest_key": "The Red Reef",
+      "wiki_slug": "The_Red_Reef",
+      "difficulty": "Experienced",
+      "length": "Medium",
+      "series": "Tortugan",
+      "series_index": "2",
+      "members": true,
+      "quest_number": 180.0,
+      "requirements_source": "The Red Reef",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:the-restless-ghost",
       "label": "The Restless Ghost",
       "category": "quest",
@@ -2579,6 +2955,21 @@
       "series_index": null,
       "members": true,
       "quest_number": 44.0
+    },
+    {
+      "id": "quest:the-writing-s-on-the-wall",
+      "label": "The Writing's on the Wall",
+      "category": "quest",
+      "quest_key": "The Writing's on the Wall",
+      "wiki_slug": "The_Writing's_on_the_Wall",
+      "difficulty": "Intermediate",
+      "length": "Short",
+      "series": "Twisted Tales",
+      "series_index": null,
+      "members": true,
+      "quest_number": 187.0,
+      "requirements_source": "The Writing's on the Wall",
+      "requirements_complete": true
     },
     {
       "id": "quest:throne-of-miscellania",
@@ -2659,17 +3050,32 @@
       "quest_number": 57.0
     },
     {
+      "id": "quest:troubled-tortugans",
+      "label": "Troubled Tortugans",
+      "category": "quest",
+      "quest_key": "Troubled Tortugans",
+      "wiki_slug": "Troubled_Tortugans",
+      "difficulty": "Experienced",
+      "length": "Medium",
+      "series": "Tortugan",
+      "series_index": "1",
+      "members": true,
+      "quest_number": 178.0,
+      "requirements_source": "Troubled Tortugans",
+      "requirements_complete": true
+    },
+    {
       "id": "quest:tutorial-island",
       "label": "Tutorial Island",
       "category": "quest",
       "quest_key": "Tutorial Island",
-      "wiki_slug": "Tutorial_Island",
-      "difficulty": null,
-      "length": null,
+      "wiki_slug": "Learning_the_Ropes",
+      "difficulty": "Novice",
+      "length": "Very Short",
       "series": null,
       "series_index": null,
-      "members": null,
-      "quest_number": null
+      "members": false,
+      "quest_number": 174.0
     },
     {
       "id": "quest:twilight-s-promise",
@@ -2964,6 +3370,12 @@
       "label": "Runecraft",
       "category": "skill",
       "skill_key": "Runecraft"
+    },
+    {
+      "id": "skill:sailing",
+      "label": "Sailing",
+      "category": "skill",
+      "skill_key": "Sailing"
     },
     {
       "id": "skill:slayer",
@@ -9263,6 +9675,751 @@
       "to_node_id": "quest:elite-kandarin-diary",
       "relationship_type": "requires_skill",
       "level": 5,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:another-slice-of-h-a-m:land-of-the-goblins:done",
+      "from_node_id": "quest:another-slice-of-h-a-m",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:fishing-contest:land-of-the-goblins:done",
+      "from_node_id": "quest:fishing-contest",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:agility:land-of-the-goblins:38",
+      "from_node_id": "skill:agility",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_skill",
+      "level": 38,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fishing:land-of-the-goblins:40",
+      "from_node_id": "skill:fishing",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_skill",
+      "level": 40,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:thieving:land-of-the-goblins:45",
+      "from_node_id": "skill:thieving",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_skill",
+      "level": 45,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:herblore:land-of-the-goblins:48",
+      "from_node_id": "skill:herblore",
+      "to_node_id": "quest:land-of-the-goblins",
+      "relationship_type": "requires_skill",
+      "level": 48,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:contact:beneath-cursed-sands:done",
+      "from_node_id": "quest:contact",
+      "to_node_id": "quest:beneath-cursed-sands",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:agility:beneath-cursed-sands:62",
+      "from_node_id": "skill:agility",
+      "to_node_id": "quest:beneath-cursed-sands",
+      "relationship_type": "requires_skill",
+      "level": 62,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:crafting:beneath-cursed-sands:55",
+      "from_node_id": "skill:crafting",
+      "to_node_id": "quest:beneath-cursed-sands",
+      "relationship_type": "requires_skill",
+      "level": 55,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:firemaking:beneath-cursed-sands:55",
+      "from_node_id": "skill:firemaking",
+      "to_node_id": "quest:beneath-cursed-sands",
+      "relationship_type": "requires_skill",
+      "level": 55,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:smithing:sleeping-giants:15",
+      "from_node_id": "skill:smithing",
+      "to_node_id": "quest:sleeping-giants",
+      "relationship_type": "requires_skill",
+      "level": 15,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:a-night-at-the-theatre:the-blood-moon-rises:done",
+      "from_node_id": "quest:a-night-at-the-theatre",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:sins-of-the-father:the-blood-moon-rises:done",
+      "from_node_id": "quest:sins-of-the-father",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:slayer:the-blood-moon-rises:74",
+      "from_node_id": "skill:slayer",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 74,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:woodcutting:the-blood-moon-rises:74",
+      "from_node_id": "skill:woodcutting",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 74,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:smithing:the-blood-moon-rises:72",
+      "from_node_id": "skill:smithing",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 72,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:cooking:the-blood-moon-rises:72",
+      "from_node_id": "skill:cooking",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 72,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fletching:the-blood-moon-rises:70",
+      "from_node_id": "skill:fletching",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 70,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:mining:the-blood-moon-rises:66",
+      "from_node_id": "skill:mining",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 66,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:hunter:the-blood-moon-rises:65",
+      "from_node_id": "skill:hunter",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 65,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:crafting:the-blood-moon-rises:64",
+      "from_node_id": "skill:crafting",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 64,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:herblore:the-blood-moon-rises:64",
+      "from_node_id": "skill:herblore",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 64,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:magic:the-blood-moon-rises:57",
+      "from_node_id": "skill:magic",
+      "to_node_id": "quest:the-blood-moon-rises",
+      "relationship_type": "requires_skill",
+      "level": 57,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:the-heart-of-darkness:the-final-dawn:done",
+      "from_node_id": "quest:the-heart-of-darkness",
+      "to_node_id": "quest:the-final-dawn",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:perilous-moons:the-final-dawn:done",
+      "from_node_id": "quest:perilous-moons",
+      "to_node_id": "quest:the-final-dawn",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:thieving:the-final-dawn:66",
+      "from_node_id": "skill:thieving",
+      "to_node_id": "quest:the-final-dawn",
+      "relationship_type": "requires_skill",
+      "level": 66,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:runecraft:the-final-dawn:52",
+      "from_node_id": "skill:runecraft",
+      "to_node_id": "quest:the-final-dawn",
+      "relationship_type": "requires_skill",
+      "level": 52,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fletching:the-final-dawn:52",
+      "from_node_id": "skill:fletching",
+      "to_node_id": "quest:the-final-dawn",
+      "relationship_type": "requires_skill",
+      "level": 52,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:pandemonium:prying-times:done",
+      "from_node_id": "quest:pandemonium",
+      "to_node_id": "quest:prying-times",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:the-knight-s-sword:prying-times:done",
+      "from_node_id": "quest:the-knight-s-sword",
+      "to_node_id": "quest:prying-times",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:smithing:prying-times:30",
+      "from_node_id": "skill:smithing",
+      "to_node_id": "quest:prying-times",
+      "relationship_type": "requires_skill",
+      "level": 30,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:sailing:prying-times:12",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:prying-times",
+      "relationship_type": "requires_skill",
+      "level": 12,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:pandemonium:current-affairs:done",
+      "from_node_id": "quest:pandemonium",
+      "to_node_id": "quest:current-affairs",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:sailing:current-affairs:22",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:current-affairs",
+      "relationship_type": "requires_skill",
+      "level": 22,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fishing:current-affairs:10",
+      "from_node_id": "skill:fishing",
+      "to_node_id": "quest:current-affairs",
+      "relationship_type": "requires_skill",
+      "level": 10,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:pandemonium:troubled-tortugans:done",
+      "from_node_id": "quest:pandemonium",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:slayer:troubled-tortugans:51",
+      "from_node_id": "skill:slayer",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 51,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:construction:troubled-tortugans:48",
+      "from_node_id": "skill:construction",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 48,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:sailing:troubled-tortugans:45",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 45,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:hunter:troubled-tortugans:45",
+      "from_node_id": "skill:hunter",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 45,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:woodcutting:troubled-tortugans:40",
+      "from_node_id": "skill:woodcutting",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 40,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:crafting:troubled-tortugans:34",
+      "from_node_id": "skill:crafting",
+      "to_node_id": "quest:troubled-tortugans",
+      "relationship_type": "requires_skill",
+      "level": 34,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:troubled-tortugans:the-red-reef:done",
+      "from_node_id": "quest:troubled-tortugans",
+      "to_node_id": "quest:the-red-reef",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:sailing:the-red-reef:52",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:the-red-reef",
+      "relationship_type": "requires_skill",
+      "level": 52,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:smithing:the-red-reef:48",
+      "from_node_id": "skill:smithing",
+      "to_node_id": "quest:the-red-reef",
+      "relationship_type": "requires_skill",
+      "level": 48,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:children-of-the-sun:shadows-of-custodia:done",
+      "from_node_id": "quest:children-of-the-sun",
+      "to_node_id": "quest:shadows-of-custodia",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:slayer:shadows-of-custodia:54",
+      "from_node_id": "skill:slayer",
+      "to_node_id": "quest:shadows-of-custodia",
+      "relationship_type": "requires_skill",
+      "level": 54,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fishing:shadows-of-custodia:45",
+      "from_node_id": "skill:fishing",
+      "to_node_id": "quest:shadows-of-custodia",
+      "relationship_type": "requires_skill",
+      "level": 45,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:construction:shadows-of-custodia:41",
+      "from_node_id": "skill:construction",
+      "to_node_id": "quest:shadows-of-custodia",
+      "relationship_type": "requires_skill",
+      "level": 41,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:hunter:shadows-of-custodia:36",
+      "from_node_id": "skill:hunter",
+      "to_node_id": "quest:shadows-of-custodia",
+      "relationship_type": "requires_skill",
+      "level": 36,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:children-of-the-sun:scrambled:done",
+      "from_node_id": "quest:children-of-the-sun",
+      "to_node_id": "quest:scrambled",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:construction:scrambled:38",
+      "from_node_id": "skill:construction",
+      "to_node_id": "quest:scrambled",
+      "relationship_type": "requires_skill",
+      "level": 38,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:cooking:scrambled:36",
+      "from_node_id": "skill:cooking",
+      "to_node_id": "quest:scrambled",
+      "relationship_type": "requires_skill",
+      "level": 36,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:smithing:scrambled:35",
+      "from_node_id": "skill:smithing",
+      "to_node_id": "quest:scrambled",
+      "relationship_type": "requires_skill",
+      "level": 35,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:the-fremennik-exiles:the-graveyard:done",
+      "from_node_id": "quest:the-fremennik-exiles",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:olaf-s-quest:the-graveyard:done",
+      "from_node_id": "quest:olaf-s-quest",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:pandemonium:the-graveyard:done",
+      "from_node_id": "quest:pandemonium",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:sailing:the-graveyard:65",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_skill",
+      "level": 65,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:agility:the-graveyard:65",
+      "from_node_id": "skill:agility",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_skill",
+      "level": 65,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:woodcutting:the-graveyard:56",
+      "from_node_id": "skill:woodcutting",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_skill",
+      "level": 56,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fletching:the-graveyard:54",
+      "from_node_id": "skill:fletching",
+      "to_node_id": "quest:the-graveyard",
+      "relationship_type": "requires_skill",
+      "level": 54,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:pandemonium:fallen-from-grace:done",
+      "from_node_id": "quest:pandemonium",
+      "to_node_id": "quest:fallen-from-grace",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:sailing:fallen-from-grace:62",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:fallen-from-grace",
+      "relationship_type": "requires_skill",
+      "level": 62,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:crafting:fallen-from-grace:60",
+      "from_node_id": "skill:crafting",
+      "to_node_id": "quest:fallen-from-grace",
+      "relationship_type": "requires_skill",
+      "level": 60,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:runecraft:fallen-from-grace:47",
+      "from_node_id": "skill:runecraft",
+      "to_node_id": "quest:fallen-from-grace",
+      "relationship_type": "requires_skill",
+      "level": 47,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:mining:fallen-from-grace:53",
+      "from_node_id": "skill:mining",
+      "to_node_id": "quest:fallen-from-grace",
+      "relationship_type": "requires_skill",
+      "level": 53,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:crafting:a-ruff-situation:15",
+      "from_node_id": "skill:crafting",
+      "to_node_id": "quest:a-ruff-situation",
+      "relationship_type": "requires_skill",
+      "level": 15,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:sailing:crab-quest:40",
+      "from_node_id": "skill:sailing",
+      "to_node_id": "quest:crab-quest",
+      "relationship_type": "requires_skill",
+      "level": 40,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:fishing:crab-quest:30",
+      "from_node_id": "skill:fishing",
+      "to_node_id": "quest:crab-quest",
+      "relationship_type": "requires_skill",
+      "level": 30,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:agility:the-writing-s-on-the-wall:22",
+      "from_node_id": "skill:agility",
+      "to_node_id": "quest:the-writing-s-on-the-wall",
+      "relationship_type": "requires_skill",
+      "level": 22,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:thieving:the-writing-s-on-the-wall:20",
+      "from_node_id": "skill:thieving",
+      "to_node_id": "quest:the-writing-s-on-the-wall",
+      "relationship_type": "requires_skill",
+      "level": 20,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:priest-in-peril:a-shell-of-a-friend:done",
+      "from_node_id": "quest:priest-in-peril",
+      "to_node_id": "quest:a-shell-of-a-friend",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:herblore:a-shell-of-a-friend:16",
+      "from_node_id": "skill:herblore",
+      "to_node_id": "quest:a-shell-of-a-friend",
+      "relationship_type": "requires_skill",
+      "level": 16,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:construction:a-shell-of-a-friend:15",
+      "from_node_id": "skill:construction",
+      "to_node_id": "quest:a-shell-of-a-friend",
+      "relationship_type": "requires_skill",
+      "level": 15,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:priest-in-peril:a-new-leaf:done",
+      "from_node_id": "quest:priest-in-peril",
+      "to_node_id": "quest:a-new-leaf",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:farming:a-new-leaf:45",
+      "from_node_id": "skill:farming",
+      "to_node_id": "quest:a-new-leaf",
+      "relationship_type": "requires_skill",
+      "level": 45,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:cooking:a-new-leaf:35",
+      "from_node_id": "skill:cooking",
+      "to_node_id": "quest:a-new-leaf",
+      "relationship_type": "requires_skill",
+      "level": 35,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "es:herblore:a-new-leaf:32",
+      "from_node_id": "skill:herblore",
+      "to_node_id": "quest:a-new-leaf",
+      "relationship_type": "requires_skill",
+      "level": 32,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:rag-and-bone-man-ii:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:rag-and-bone-man-ii",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:dragon-slayer-i:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:dragon-slayer-i",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:the-great-brain-robbery:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:the-great-brain-robbery",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:defender-of-varrock:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:defender-of-varrock",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:tower-of-life:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:tower-of-life",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "eq:a-soul-s-bane:rag-and-bone-man-iii:done",
+      "from_node_id": "quest:a-soul-s-bane",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:slayer:rag-and-bone-man-iii:58",
+      "from_node_id": "skill:slayer",
+      "to_node_id": "quest:rag-and-bone-man-iii",
+      "relationship_type": "requires_skill",
+      "level": 58,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:children-of-the-sun:vale-totems:done",
+      "from_node_id": "quest:children-of-the-sun",
+      "to_node_id": "quest:vale-totems",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:fletching:vale-totems:20",
+      "from_node_id": "skill:fletching",
+      "to_node_id": "quest:vale-totems",
+      "relationship_type": "requires_skill",
+      "level": 20,
+      "boostable": false,
+      "ironman_only": false
+    },
+    {
+      "id": "eq:while-guthix-sleeps:the-fractured-archive:done",
+      "from_node_id": "quest:while-guthix-sleeps",
+      "to_node_id": "quest:the-fractured-archive",
+      "relationship_type": "requires_quest",
+      "started_only": false
+    },
+    {
+      "id": "es:mining:architectural-alliance:42",
+      "from_node_id": "skill:mining",
+      "to_node_id": "quest:architectural-alliance",
+      "relationship_type": "requires_skill",
+      "level": 42,
       "boostable": false,
       "ironman_only": false
     }

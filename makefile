@@ -1,4 +1,4 @@
-.PHONY: help install dev serve-vite build preview serve serve-pages serve-sote kill-port kill-pages kill-vite import-osrs-db download-osrs-skill-icons download-osrs-series-icons build-quest-graph build-skill-graph
+.PHONY: help install dev serve-vite build preview serve serve-pages serve-sote kill-port kill-pages kill-vite import-osrs-db download-osrs-skill-icons download-osrs-series-icons build-quest-graph build-diary-data build-skill-graph
 
 PAGES_PORT ?= 8883
 PORT ?= $(PAGES_PORT)
@@ -28,6 +28,7 @@ help: ## Show targets
 	@echo "  make download-osrs-skill-icons  fetch skill icons into mmg-app/public/"
 	@echo "  make download-osrs-series-icons fetch storyline icons into mmg-app/public/"
 	@echo "  make build-quest-graph  fetch wiki Questreq + emit mmg-app/public/osrs-quests/graph.json"
+	@echo "  make build-diary-data   fetch wiki diary overviews + emit mmg-app/public/osrs-diaries/diaries.json"
 	@echo "  make build-skill-graph  fetch wiki skill methods + emit mmg-app/public/osrs-skills/graph.json"
 	@echo ""
 	@echo "  http://127.0.0.1:$(PAGES_PORT)/                 landing"
@@ -59,7 +60,7 @@ dev: serve-vite ## Alias for serve-vite
 
 build: ## Production SPA → mmg/ + quests/; loads .env.prod
 	cd $(MMG_APP) && bun run build
-	mkdir -p quests/network skills/network
+	mkdir -p quests/network skills/network diaries
 	cp mmg/index.html mmg/404.html
 	cp mmg/index.html quests/index.html
 	cp mmg/index.html quests/404.html
@@ -67,6 +68,8 @@ build: ## Production SPA → mmg/ + quests/; loads .env.prod
 	cp mmg/index.html skills/index.html
 	cp mmg/index.html skills/404.html
 	cp mmg/index.html skills/network/index.html
+	cp mmg/index.html diaries/index.html
+	cp mmg/index.html diaries/404.html
 	cp mmg/index.html 404.html
 
 preview: ## Preview production MMG build
@@ -108,6 +111,9 @@ import-osrs-db: ## Download OSRS DuckDB + manifest into gitignored data/osrs-mmg
 
 build-quest-graph: ## Fetch OSRS Wiki Questreq + Quests/List and write graph.json
 	python3 scripts/build_quest_graph.py
+
+build-diary-data: ## Fetch OSRS Wiki diary overviews and write diaries.json
+	python3 scripts/build_diary_data.py
 
 build-skill-graph: ## Fetch OSRS Wiki skill methods + emit mmg-app/public/osrs-skills/graph.json
 	python3 scripts/build_skill_graph.py

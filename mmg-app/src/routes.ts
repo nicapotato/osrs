@@ -2,6 +2,7 @@ export const MMG_PATH = "/mmg";
 export const CHARACTER_PATH = "/mmg/c";
 export const QUESTS_PATH = "/quests";
 export const QUESTS_NETWORK_PATH = "/quests/network";
+export const DIARIES_PATH = "/diaries";
 export const SKILLS_PATH = "/skills";
 export const SKILLS_NETWORK_PATH = "/skills/network";
 

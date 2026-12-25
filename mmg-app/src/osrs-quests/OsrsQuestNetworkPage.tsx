@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -18,6 +18,7 @@ import {
   uniqueSeries,
 } from "./questFilters";
 import { loadCompletedQuestIds, toggleCompletedQuest } from "./questProgress";
+import { FORCE_DEFAULT_SERIES, forceScopeReady } from "./layoutNetwork";
 import { QuestGraphLegend } from "./QuestGraphLegend";
 import { QuestHeatmap } from "./QuestHeatmap";
 import { QuestNetworkSvg } from "./QuestNetworkSvg";
@@ -42,15 +43,16 @@ export default function OsrsQuestNetworkPage() {
   const [graph, setGraph] = useState<QuestGraph | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState(EMPTY_QUEST_FILTERS);
+  const sharedFiltersRef = useRef(EMPTY_QUEST_FILTERS);
   const [profile, setProfile] = useState<CharacterProfile | null>(() => getActiveRankingsProfile().wom_player);
   const [usernameInput, setUsernameInput] = useState(profile?.displayName ?? "");
   const [womLoading, setWomLoading] = useState(false);
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [view, setView] = useState<QuestNetworkView>("pack");
   const [heatmapColumns, setHeatmapColumns] = useState<HeatmapColumnMode>("series");
-  const [heatmapMetric, setHeatmapMetric] = useState<HeatmapMetric>("quests");
-  const [heatmapColumnSort, setHeatmapColumnSort] = useState<HeatmapSort>("levelSum");
-  const [heatmapRowSort, setHeatmapRowSort] = useState<HeatmapSort>("levelSum");
+  const [heatmapMetric] = useState<HeatmapMetric>("maxLevel");
+  const [heatmapColumnSort, setHeatmapColumnSort] = useState<HeatmapSort>("maxLevel");
+  const [heatmapRowSort, setHeatmapRowSort] = useState<HeatmapSort>("maxLevel");
   const [completed, setCompleted] = useState<Set<string>>(
     () => loadCompletedQuestIds(getActiveRankingsProfile().wom_player?.username),
   );
@@ -172,6 +174,7 @@ export default function OsrsQuestNetworkPage() {
               <Link to="/mmg">Money makers</Link>
               <Link to="/mmg/c">Character</Link>
               <Link to={QUESTS_PATH}>Neighborhood</Link>
+              <Link to="/diaries">Diaries</Link>
               <Link to="/skills">Skills</Link>
             </nav>
           </div>
@@ -180,7 +183,19 @@ export default function OsrsQuestNetworkPage() {
         <div className="osrs-quest__toolbar">
           <label className="osrs-mmg__field osrs-quest__field">
             View
-            <select value={view} onChange={(event) => setView(event.target.value as QuestNetworkView)}>
+            <select
+              value={view}
+              onChange={(event) => {
+                const next = event.target.value as QuestNetworkView;
+                if (next === "force" && view !== "force") {
+                  sharedFiltersRef.current = filters;
+                  setFilters((prev) => (prev.series ? prev : { ...prev, series: FORCE_DEFAULT_SERIES }));
+                } else if (view === "force" && next !== "force") {
+                  setFilters(sharedFiltersRef.current);
+                }
+                setView(next);
+              }}
+            >
               <option value="pack">Family packing</option>
               <option value="heatmap">Skill heatmap</option>
               <option value="force">Force network</option>
@@ -195,22 +210,12 @@ export default function OsrsQuestNetworkPage() {
                   onChange={(event) => {
                     const next = event.target.value as HeatmapColumnMode;
                     setHeatmapColumns(next);
-                    setHeatmapColumnSort(next === "difficulty" ? "difficulty" : "levelSum");
+                    setHeatmapColumnSort(next === "difficulty" ? "difficulty" : "maxLevel");
                   }}
                 >
                   <option value="series">Storyline</option>
                   <option value="difficulty">Difficulty</option>
-                </select>
-              </label>
-              <label className="osrs-mmg__field osrs-quest__field">
-                Cell
-                <select
-                  value={heatmapMetric}
-                  onChange={(event) => setHeatmapMetric(event.target.value as HeatmapMetric)}
-                >
-                  <option value="quests">Quest count</option>
-                  <option value="maxLevel">Max level</option>
-                  <option value="sumLevel">Sum of levels</option>
+                  <option value="quest">Quest</option>
                 </select>
               </label>
               <label className="osrs-mmg__field osrs-quest__field">
@@ -220,8 +225,7 @@ export default function OsrsQuestNetworkPage() {
                   onChange={(event) => setHeatmapColumnSort(event.target.value as HeatmapSort)}
                 >
                   <option value="name">Name</option>
-                  <option value="quests">Quest count</option>
-                  <option value="levelSum">Level sum</option>
+                  <option value="maxLevel">Max level</option>
                   <option value="difficulty">Difficulty</option>
                 </select>
               </label>
@@ -232,8 +236,7 @@ export default function OsrsQuestNetworkPage() {
                   onChange={(event) => setHeatmapRowSort(event.target.value as HeatmapSort)}
                 >
                   <option value="name">Name</option>
-                  <option value="quests">Quest count</option>
-                  <option value="levelSum">Level sum</option>
+                  <option value="maxLevel">Max level</option>
                 </select>
               </label>
             </>
@@ -257,7 +260,7 @@ export default function OsrsQuestNetworkPage() {
               value={filters.series}
               onChange={(event) => setFilters((prev) => ({ ...prev, series: event.target.value }))}
             >
-              <option value="">All storylines</option>
+              <option value="">{view === "force" ? "Choose a storyline" : "All storylines"}</option>
               {seriesOptions.map((series) => (
                 <option key={series} value={series}>
                   {series}
@@ -381,6 +384,8 @@ export default function OsrsQuestNetworkPage() {
               graph={graph}
               visibleQuestIds={visibleQuestIds}
               statusById={statusById}
+              profile={profile}
+              completed={completed}
               columnMode={heatmapColumns}
               metric={heatmapMetric}
               columnSort={heatmapColumnSort}
@@ -388,6 +393,10 @@ export default function OsrsQuestNetworkPage() {
               onNodeMenu={selection.onNodeMenu}
               onNodeFocus={selection.onNodeFocus}
             />
+          ) : !forceScopeReady(filters.series, isolatedId) ? (
+            <p className="osrs-quest__empty">
+              Force network needs one storyline. Mahjarrat is the default; pick another series or open a quest neighborhood.
+            </p>
           ) : (
             <QuestNetworkSvg
               graph={graph}
@@ -427,8 +436,8 @@ export default function OsrsQuestNetworkPage() {
         {view === "pack"
           ? " Click a family circle to zoom in; click the parchment to zoom out. Double-click a quest for its neighborhood. Right-click for wiki and complete."
           : view === "heatmap"
-            ? " Darker cells are a heavier skill tax on that storyline or difficulty. Click a cell, skill, or column to list the quests. Click a name for its neighborhood; right-click for wiki and complete."
-            : " Click a node to isolate its neighborhood; click it again (or the canvas) to restore the map. Drag nodes to rearrange. Double-click opens the neighborhood page. Right-click for wiki and complete."}
+            ? " Cells show the highest required level, including prerequisite quests. Max needed is the total for the current filters. With a character, green means the requirement is met. Click a cell to see which quests set it."
+            : " Force network opens on Mahjarrat. Prerequisites sit below the quests they unlock. Skill chips show an icon and level. Click a node to isolate its neighborhood. Double-click opens the neighborhood page."}
       </p>
     </div>
   );

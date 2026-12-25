@@ -18,8 +18,15 @@ import {
 
 import { skillIconUrl } from "../osrs-mmg/skillIconUrl";
 import { attachQuestGraphZoom } from "./graphInteraction";
-import { networkNodeSize, networkSubgraph } from "./layoutNetwork";
+import {
+  externalPrerequisiteCounts,
+  layeredForcePositions,
+  networkNodeSize,
+  networkSubgraph,
+  skillChipForNetwork,
+} from "./layoutNetwork";
 import type { LaidOutQuestNode } from "./neighborhood";
+import { isCompletableNode } from "./questFilters";
 import { seriesColor, seriesIconUrl } from "./questFilters";
 import { QuestGraphNodeMark } from "./QuestGraphNodeMark";
 import type { QuestGraph, QuestGraphEdge, QuestGraphNode, QuestPlayerStatus } from "./types";
@@ -31,6 +38,8 @@ type SimNode = QuestGraphNode &
   SimulationNodeDatum & {
     width: number;
     height: number;
+    rowY: number;
+    slotX: number;
   };
 
 type SimLink = SimulationLinkDatum<SimNode> & {
@@ -190,9 +199,19 @@ function clientToWorld(svg: SVGSVGElement, zoomLayer: SVGGElement, clientX: numb
   return { x: world.x, y: world.y };
 }
 
-function edgeLabel(edge: QuestGraphEdge): string | null {
-  if (edge.relationship_type !== "requires_skill" || edge.level == null) return null;
-  return edge.boostable ? `${edge.level}*` : String(edge.level);
+function skillInspectText(
+  node: QuestGraphNode,
+  edges: QuestGraphEdge[],
+  nodesById: Map<string, QuestGraphNode>,
+): string {
+  const parts = [node.label];
+  for (const edge of edges) {
+    if (edge.from_node_id !== node.id || edge.relationship_type !== "requires_skill" || edge.level == null) continue;
+    const target = nodesById.get(edge.to_node_id);
+    if (!target) continue;
+    parts.push(`${target.label} ${edge.level}${edge.boostable ? "*" : ""}`);
+  }
+  return parts.join(" · ");
 }
 
 export function QuestNetworkSvg({
@@ -233,16 +252,21 @@ export function QuestNetworkSvg({
 
   useEffect(() => {
     const previous = new Map(nodesRef.current.map((node) => [node.id, node]));
-    const nodes: SimNode[] = subgraph.nodes.map((node, index) => {
-      const size = networkNodeSize(node);
+    const visibleIds = new Set(subgraph.nodes.map((node) => node.id));
+    const seeds = layeredForcePositions(subgraph.nodes, subgraph.edges, VIEW_W, VIEW_H);
+    const nodes: SimNode[] = subgraph.nodes.map((node) => {
+      const chip = node.category === "skill" ? skillChipForNetwork(node, subgraph.edges, isolatedId, visibleIds) : null;
+      const size = networkNodeSize(node, chip?.levelText);
       const kept = previous.get(node.id);
-      const angle = (index / Math.max(1, subgraph.nodes.length)) * Math.PI * 2;
+      const seed = seeds.get(node.id) ?? { x: VIEW_W / 2, y: VIEW_H / 2 };
       return {
         ...node,
         width: size.width,
         height: size.height,
-        x: kept?.x ?? VIEW_W / 2 + Math.cos(angle) * 280,
-        y: kept?.y ?? VIEW_H / 2 + Math.sin(angle) * 220,
+        rowY: seed.y,
+        slotX: seed.x,
+        x: kept?.x ?? seed.x,
+        y: kept?.y ?? seed.y,
         vx: kept?.vx ?? 0,
         vy: kept?.vy ?? 0,
       };
@@ -267,24 +291,24 @@ export function QuestNetworkSvg({
           .distance((link) => (link.edge.relationship_type === "requires_skill" ? 190 : 78))
           .strength((link) => (link.edge.relationship_type === "requires_skill" ? 0.05 : 0.62)),
       )
-      .force("charge", forceManyBody<SimNode>().strength(-160).distanceMax(720))
+      .force("charge", forceManyBody<SimNode>().strength(-40).distanceMax(220))
       .force(
         "collide",
-        forceCollide<SimNode>().radius((node) => Math.max(node.width, node.height) * 0.42 + 6),
+        forceCollide<SimNode>().radius((node) => Math.max(node.width, node.height) * 0.55 + 8),
       )
-      .force("center", forceCenter(VIEW_W / 2, VIEW_H / 2).strength(0.08))
+      .force("center", forceCenter(VIEW_W / 2, VIEW_H / 2).strength(0.02))
       .force(
-        "skillParkX",
-        forceX<SimNode>(VIEW_W * 0.22).strength((node) => (node.category === "skill" ? 0.08 : 0)),
+        "rowY",
+        forceY<SimNode>((node) => node.rowY).strength(0.85),
       )
       .force(
-        "skillParkY",
-        forceY<SimNode>(VIEW_H * 0.5).strength((node) => (node.category === "skill" ? 0.045 : 0)),
+        "slotX",
+        forceX<SimNode>((node) => node.slotX).strength(0.18),
       )
-      .force("cluster", clusterForce(() => nodesRef.current))
-      .velocityDecay(0.32)
-      .alpha(1)
-      .alphaDecay(0.018);
+      .velocityDecay(0.42)
+      .alpha(0.7)
+      .alphaDecay(0.08)
+      .alphaMin(0.02);
 
     let raf = 0;
     simulation.on("tick", () => {
@@ -324,7 +348,7 @@ export function QuestNetworkSvg({
     const world = clientToWorld(svg, zoomLayer, event.clientX, event.clientY);
     node.fx = world.x;
     node.fy = world.y;
-    simRef.current?.alphaTarget(0.28).restart();
+    simRef.current?.alphaTarget(0.18).restart();
   }
 
   function endDrag(node: SimNode, event: ReactPointerEvent<SVGGElement>) {
@@ -333,7 +357,7 @@ export function QuestNetworkSvg({
     if (!drag || drag.id !== node.id) return;
     node.fx = null;
     node.fy = null;
-    simRef.current?.alphaTarget(0);
+    simRef.current?.alphaTarget(0).alpha(0.3).restart();
     if (!drag.moved) onNodeClick(node.id);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -415,9 +439,6 @@ export function QuestNetworkSvg({
             const skill = link.edge.relationship_type === "requires_skill";
             const start = boxEdgePoint(from, to.x, to.y);
             const end = boxEdgePoint(to, from.x, from.y);
-            const label = edgeLabel(link.edge);
-            const mx = (start.x + end.x) / 2;
-            const my = (start.y + end.y) / 2;
             return (
               <g key={link.edge.id}>
                 <path
@@ -425,11 +446,6 @@ export function QuestNetworkSvg({
                   className={skill ? "osrs-quest__edge osrs-quest__edge--skill" : "osrs-quest__edge"}
                   markerEnd={skill ? "url(#osrs-arrow-skill)" : "url(#osrs-arrow-quest)"}
                 />
-                {label ? (
-                  <text className="osrs-quest__edge-label" x={mx} y={my - 4} textAnchor="middle">
-                    {label}
-                  </text>
-                ) : null}
               </g>
             );
           })}
@@ -437,13 +453,18 @@ export function QuestNetworkSvg({
         <g className="osrs-quest__nodes">
           {nodes.map((node) => {
             if (node.x == null || node.y == null) return null;
+            const visibleIds = new Set(nodes.map((item) => item.id));
+            const nodesById = new Map(nodes.map((item) => [item.id, item]));
+            const skillReq =
+              node.category === "skill" ? skillChipForNetwork(node, links.map((link) => link.edge), isolatedId, visibleIds) : null;
             const laid: LaidOutQuestNode = {
               ...node,
               x: node.x - node.width / 2,
               y: node.y - node.height / 2,
               layer: 0,
-              skillReq: null,
+              skillReq,
             };
+            const prereqCounts = externalPrerequisiteCounts(graph, visibleIds);
             return (
               <QuestGraphNodeMark
                 key={node.id}
@@ -454,12 +475,15 @@ export function QuestNetworkSvg({
                 isNeighbor={false}
                 muted={false}
                 variant="network"
+                externalPrereqCount={isCompletableNode(node) ? (prereqCounts.get(node.id) ?? 0) : 0}
+                inspectText={node.category === "skill" ? skillInspectText(node, links.map((link) => link.edge), nodesById) : undefined}
                 onActivate={() => onNodeClick(node.id)}
                 onMenu={(point) => onNodeMenu(node.id, point)}
                 onFocus={() => onNodeFocus(node.id)}
                 onPointerDown={(event) => beginDrag(node, event)}
                 onPointerMove={(event) => moveDrag(node, event)}
                 onPointerUp={(event) => endDrag(node, event)}
+                onPointerCancel={(event) => endDrag(node, event)}
               />
             );
           })}

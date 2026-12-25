@@ -1,23 +1,39 @@
 import { useEffect, useMemo, useState } from "react";
 import { interpolateRgb } from "d3";
 
+import type { CharacterProfile } from "../osrs-character/types";
 import { skillIconUrl } from "../osrs-mmg/skillIconUrl";
 import { seriesIconUrl } from "./questFilters";
 import {
+  gapsForTargets,
+  profileSkillMap,
+  rankGoal,
+  requirementSetForQuests,
+  sortGoalRanks,
+  type GoalRank,
+} from "./requirements";
+import {
   buildSkillHeatmap,
-  formatHeatmapValue,
   heatmapCellAt,
-  heatmapCellValue,
-  heatmapMetricLabel,
   hitsForSelection,
   sortHeatmap,
   type HeatmapHit,
   type SkillHeatmap,
 } from "./skillHeatmap";
-import type { HeatmapColumnMode, HeatmapMetric, HeatmapSort, QuestGraph, QuestGraphNode, QuestPlayerStatus } from "./types";
+import type {
+  GapMetric,
+  HeatmapColumnMode,
+  HeatmapMetric,
+  HeatmapSort,
+  QuestGraph,
+  QuestGraphNode,
+  QuestPlayerStatus,
+} from "./types";
 
-const CELL_FILL = interpolateRgb("#f4ead0", "#3f5a28");
+const LEVEL_FILL = interpolateRgb("#f4ead0", "#3f5a28");
+const GAP_FILL = interpolateRgb("#f0d48a", "#8a3030");
 const EMPTY_FILL = "rgba(244, 234, 208, 0.28)";
+const MET_FILL = "#cfe4b8";
 
 type Selection =
   | { kind: "cell"; skillId: string; columnId: string }
@@ -33,8 +49,10 @@ type Props = {
   graph: QuestGraph;
   visibleQuestIds: Set<string>;
   statusById: Record<string, QuestPlayerStatus>;
+  profile: CharacterProfile | null;
+  completed: Set<string>;
   columnMode: HeatmapColumnMode;
-  metric: HeatmapMetric;
+  metric?: HeatmapMetric;
   columnSort: HeatmapSort;
   rowSort: HeatmapSort;
   onNodeMenu: (nodeId: string, point: { clientX: number; clientY: number }) => void;
@@ -48,11 +66,20 @@ function statusClass(status: QuestPlayerStatus): string {
   return "";
 }
 
-function cellColor(value: number, max: number): { fill: string; ink: string } {
-  if (value <= 0 || max <= 0) return { fill: EMPTY_FILL, ink: "#5c4a32" };
-  const t = value / max;
-  const fill = CELL_FILL(t);
-  return { fill, ink: t > 0.55 ? "#f4ead0" : "#1a1208" };
+function cellPaint(
+  level: number,
+  max: number,
+  current: number | null,
+): { fill: string; ink: string; mark: string } {
+  if (level <= 0) return { fill: EMPTY_FILL, ink: "#5c4a32", mark: "" };
+  if (current == null) {
+    const t = max <= 0 ? 0 : level / Math.max(max, 1);
+    return { fill: LEVEL_FILL(t), ink: t > 0.55 ? "#f4ead0" : "#1a1208", mark: "" };
+  }
+  if (current >= level) return { fill: MET_FILL, ink: "#1a1208", mark: "✓" };
+  const gap = level - current;
+  const t = Math.min(1, gap / 20);
+  return { fill: GAP_FILL(t), ink: t > 0.55 ? "#f4ead0" : "#1a1208", mark: `−${gap}` };
 }
 
 function questLinesFromHits(hits: HeatmapHit[]): QuestLine[] {
@@ -80,12 +107,7 @@ function questLinesFromHits(hits: HeatmapHit[]): QuestLine[] {
       ironmanOnly: hit.ironmanOnly,
     });
   }
-  return [...byId.values()].sort((left, right) => {
-    const leftMax = Math.max(...left.levels.map((item) => item.level));
-    const rightMax = Math.max(...right.levels.map((item) => item.level));
-    if (rightMax !== leftMax) return rightMax - leftMax;
-    return left.quest.label.localeCompare(right.quest.label);
-  });
+  return [...byId.values()].sort((left, right) => left.quest.label.localeCompare(right.quest.label));
 }
 
 function selectionEquals(left: Selection | null, right: Selection): boolean {
@@ -102,7 +124,7 @@ function selectionTitle(matrix: SkillHeatmap, selection: Selection): string {
   if (selection.kind === "row") {
     const row = matrix.rows.find((item) => item.skillId === selection.skillId);
     if (!row) throw new Error(`quest heatmap: missing row ${selection.skillId}`);
-    return `${row.skillLabel} · all storylines`;
+    return `${row.skillLabel} · max needed`;
   }
   if (selection.kind === "column") {
     const column = matrix.columns.find((item) => item.id === selection.columnId);
@@ -116,65 +138,59 @@ function selectionTitle(matrix: SkillHeatmap, selection: Selection): string {
   return `${row.skillLabel} × ${column.label}`;
 }
 
-function metricCaption(matrix: SkillHeatmap, selection: Selection, metric: HeatmapMetric): string {
-  if (selection.kind === "row") {
-    const row = matrix.rows.find((item) => item.skillId === selection.skillId);
-    if (!row) throw new Error(`quest heatmap: missing row ${selection.skillId}`);
-    if (metric === "quests") return `${row.questCount} quest${row.questCount === 1 ? "" : "s"}`;
-    if (metric === "maxLevel") return `max ${row.maxLevel}`;
-    return `sum ${row.levelSum}`;
-  }
-  if (selection.kind === "column") {
-    const column = matrix.columns.find((item) => item.id === selection.columnId);
-    if (!column) throw new Error(`quest heatmap: missing column ${selection.columnId}`);
-    if (metric === "quests") return `${column.skillQuestCount} quest${column.skillQuestCount === 1 ? "" : "s"}`;
-    if (metric === "maxLevel") return `max ${column.maxLevel}`;
-    return `sum ${column.levelSum}`;
-  }
-  const cell = heatmapCellAt(matrix, selection.skillId, selection.columnId);
-  const value = heatmapCellValue(cell, metric);
-  if (!cell || value <= 0) return `no ${heatmapMetricLabel(metric)}`;
-  if (metric === "quests") return `${value} quest${value === 1 ? "" : "s"}`;
-  if (metric === "maxLevel") return `max ${value}`;
-  return `sum ${value}`;
-}
-
 function columnHeaderIcon(columnLabel: string, mode: HeatmapColumnMode): string | null {
   if (mode !== "series") return null;
   return seriesIconUrl(columnLabel);
+}
+
+function formatXp(value: number | null): string {
+  if (value == null) return "unknown";
+  return Math.round(value).toLocaleString("en-GB");
 }
 
 export function QuestHeatmap({
   graph,
   visibleQuestIds,
   statusById,
+  profile,
+  completed,
   columnMode,
-  metric,
   columnSort,
   rowSort,
   onNodeMenu,
   onNodeFocus,
 }: Props) {
+  const ironman =
+    profile?.playerType === "ironman" || profile?.playerType === "hardcore" || profile?.playerType === "ultimate";
   const raw = useMemo(
-    () => buildSkillHeatmap(graph, visibleQuestIds, columnMode),
-    [columnMode, graph, visibleQuestIds],
+    () => buildSkillHeatmap(graph, visibleQuestIds, columnMode, ironman),
+    [columnMode, graph, ironman, visibleQuestIds],
   );
   const matrix = useMemo(() => sortHeatmap(raw, columnSort, rowSort), [columnSort, raw, rowSort]);
   const [selection, setSelection] = useState<Selection | null>(null);
+  const [gapMetric, setGapMetric] = useState<GapMetric>("xp");
+  const skillMap = useMemo(() => profileSkillMap(profile), [profile]);
+  const hasProfile = Boolean(profile) && Object.keys(skillMap).length > 0;
 
   useEffect(() => {
     setSelection(null);
   }, [columnMode, visibleQuestIds]);
 
-  const maxValue = useMemo(() => {
-    let max = 0;
-    for (const row of matrix.rows) {
-      for (const column of matrix.columns) {
-        max = Math.max(max, heatmapCellValue(heatmapCellAt(matrix, row.skillId, column.id), metric));
-      }
-    }
-    return max;
-  }, [matrix, metric]);
+  const selectionSet = useMemo(
+    () => requirementSetForQuests(graph, "selection", "Current filters", visibleQuestIds, ironman),
+    [graph, ironman, visibleQuestIds],
+  );
+  const selectionGaps = useMemo(() => gapsForTargets(selectionSet.skills, profile), [profile, selectionSet.skills]);
+
+  const ranks = useMemo(() => {
+    const unfinished = graph.nodes.filter(
+      (node) => visibleQuestIds.has(node.id) && !completed.has(node.id) && (node.category === "quest" || node.category === "miniquest"),
+    );
+    const built: GoalRank[] = unfinished.map((node) =>
+      rankGoal(requirementSetForQuests(graph, node.id, node.label, [node.id], ironman), profile, completed, graph),
+    );
+    return sortGoalRanks(built, gapMetric).slice(0, 12);
+  }, [completed, gapMetric, graph, ironman, profile, visibleQuestIds]);
 
   const lines = useMemo(
     () => (selection ? questLinesFromHits(hitsForSelection(matrix, selection)) : []),
@@ -209,7 +225,7 @@ export function QuestHeatmap({
                       type="button"
                       className="osrs-quest__heatmap-colbtn"
                       onClick={() => toggle({ kind: "column", columnId: column.id })}
-                      title={`${column.label}: ${column.skillQuestCount} quests with skill reqs, level sum ${column.levelSum}`}
+                      title={`${column.label}: max required level ${column.maxLevel}`}
                     >
                       <span className="osrs-quest__heatmap-colbtn-inner">
                         {icon ? <img src={icon} alt="" width={14} height={14} /> : null}
@@ -224,14 +240,13 @@ export function QuestHeatmap({
                   </th>
                 );
               })}
-              <th className="osrs-quest__heatmap-total">Σ</th>
+              <th className="osrs-quest__heatmap-total">Max needed</th>
             </tr>
           </thead>
           <tbody>
             {matrix.rows.map((row) => {
               const rowSelected = selection?.kind === "row" && selection.skillId === row.skillId;
-              const rowValue =
-                metric === "quests" ? row.questCount : metric === "maxLevel" ? row.maxLevel : row.levelSum;
+              const current = hasProfile ? (skillMap[row.skillKey]?.level ?? 1) : null;
               return (
                 <tr key={row.skillId}>
                   <th className={rowSelected ? "osrs-quest__heatmap-row--on" : undefined} scope="row">
@@ -239,7 +254,7 @@ export function QuestHeatmap({
                       type="button"
                       className="osrs-quest__heatmap-rowbtn"
                       onClick={() => toggle({ kind: "row", skillId: row.skillId })}
-                      title={`${row.skillLabel}: ${row.questCount} quests, level sum ${row.levelSum}`}
+                      title={`${row.skillLabel}: max ${row.maxLevel}`}
                     >
                       <img src={skillIconUrl(row.skillKey)} alt="" width={16} height={16} />
                       {row.skillLabel}
@@ -247,69 +262,106 @@ export function QuestHeatmap({
                   </th>
                   {matrix.columns.map((column) => {
                     const cell = heatmapCellAt(matrix, row.skillId, column.id);
-                    const value = heatmapCellValue(cell, metric);
-                    const { fill, ink } = cellColor(value, maxValue);
+                    const value = cell?.maxLevel ?? 0;
+                    const paint = cellPaint(value, matrix.totals.maxLevel, current);
                     const selected =
                       selection?.kind === "cell" &&
                       selection.skillId === row.skillId &&
                       selection.columnId === column.id;
-                    const label = formatHeatmapValue(value, metric);
+                    const gap = selectionGaps.find((item) => item.skillKey === row.skillKey);
                     return (
                       <td key={column.id}>
                         <button
                           type="button"
                           className={`osrs-quest__heatmap-cell${selected ? " osrs-quest__heatmap-cell--on" : ""}`}
-                          style={{ background: fill, color: ink }}
-                          onClick={() =>
-                            toggle({ kind: "cell", skillId: row.skillId, columnId: column.id })
+                          style={{ background: paint.fill, color: paint.ink }}
+                          onClick={() => toggle({ kind: "cell", skillId: row.skillId, columnId: column.id })}
+                          aria-label={`${row.skillLabel} × ${column.label}: ${value || 0}`}
+                          title={
+                            value
+                              ? `${row.skillLabel} ${value}${current != null ? ` · you ${current}` : ""}${
+                                  gap?.missingLevels ? ` · gap ${gap.missingLevels}` : ""
+                                }`
+                              : `${row.skillLabel} × ${column.label}: no requirement`
                           }
-                          aria-label={`${row.skillLabel} × ${column.label}: ${value || 0} ${heatmapMetricLabel(metric)}`}
-                          title={`${row.skillLabel} × ${column.label}: ${value || 0} ${heatmapMetricLabel(metric)}`}
                         >
-                          {label}
+                          {value ? (
+                            <>
+                              {value}
+                              {paint.mark ? <span className="osrs-quest__heatmap-gap">{paint.mark}</span> : null}
+                            </>
+                          ) : (
+                            ""
+                          )}
                         </button>
                       </td>
                     );
                   })}
-                  <td className="osrs-quest__heatmap-total">{rowValue || ""}</td>
+                  <td className="osrs-quest__heatmap-total">{row.maxLevel || ""}</td>
                 </tr>
               );
             })}
           </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Σ</th>
-              {matrix.columns.map((column) => {
-                const value =
-                  metric === "quests"
-                    ? column.skillQuestCount
-                    : metric === "maxLevel"
-                      ? column.maxLevel
-                      : column.levelSum;
-                return (
-                  <td key={column.id} className="osrs-quest__heatmap-total">
-                    {value || ""}
-                  </td>
-                );
-              })}
-              <td className="osrs-quest__heatmap-total">
-                {metric === "quests"
-                  ? matrix.totals.skillQuestCount
-                  : metric === "maxLevel"
-                    ? matrix.totals.maxLevel
-                    : matrix.totals.levelSum}
-              </td>
-            </tr>
-          </tfoot>
         </table>
+        <section className="osrs-quest__goals" aria-label="Closest next goals">
+          <div className="osrs-quest__goals-head">
+            <h2>Closest next</h2>
+            <label>
+              Rank by
+              <select value={gapMetric} onChange={(event) => setGapMetric(event.target.value as GapMetric)}>
+                <option value="xp">Remaining XP</option>
+                <option value="levels">Missing levels</option>
+              </select>
+            </label>
+          </div>
+          {!hasProfile ? (
+            <p className="osrs-quest__heatmap-panel-hint">Look up a Wise Old Man character to rank unfinished quests by remaining XP or missing levels.</p>
+          ) : ranks.length === 0 ? (
+            <p className="osrs-quest__empty">No unfinished quests in the current filters.</p>
+          ) : (
+            <ol className="osrs-quest__goals-list">
+              {ranks.map((rank) => (
+                <li key={rank.id}>
+                  <button type="button" className="osrs-quest__list-btn" onClick={() => onNodeFocus(rank.id)}>
+                    <span>
+                      <span className="osrs-quest__heatmap-quest">{rank.label}</span>
+                      <span className="osrs-quest__heatmap-quest-meta">
+                        {rank.incomplete
+                          ? "Requirements incomplete on the wiki snapshot"
+                          : `${gapMetric === "xp" ? `${formatXp(rank.remainingXp)} XP` : `${rank.missingLevels ?? "?"} levels`} · ${
+                              rank.skillReady ? "skills ready" : "skills short"
+                            }${rank.outstandingQuests.length ? ` · needs ${rank.outstandingQuests.join(", ")}` : ""}${
+                              rank.other.length ? ` · ${rank.other.join("; ")}` : ""
+                            }`}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
       </div>
       <aside className="osrs-quest__heatmap-panel" aria-label="Matching quests">
         {selection ? (
           <>
             <p className="osrs-quest__heatmap-panel-title">{selectionTitle(matrix, selection)}</p>
-            <p className="osrs-quest__heatmap-panel-meta">{metricCaption(matrix, selection, metric)}</p>
+            <p className="osrs-quest__heatmap-panel-meta">
+              {selection.kind === "column"
+                ? `max ${matrix.columns.find((column) => column.id === selection.columnId)?.maxLevel ?? 0}`
+                : selection.kind === "row"
+                  ? `max ${matrix.rows.find((row) => row.skillId === selection.skillId)?.maxLevel ?? 0}`
+                  : `max ${heatmapCellAt(matrix, selection.skillId, selection.columnId)?.maxLevel ?? 0}`}
+            </p>
+            {selection.kind === "column"
+              ? (matrix.columns.find((column) => column.id === selection.columnId)?.set.started ?? []).map((name) => (
+                  <p key={name} className="osrs-quest__heatmap-panel-meta">
+                    Started only: {name}
+                  </p>
+                ))
+              : null}
             {lines.length === 0 ? (
-              <p className="osrs-quest__empty">No quests in this cell.</p>
+              <p className="osrs-quest__empty">No quests set this requirement.</p>
             ) : (
               <ul className="osrs-quest__heatmap-list">
                 {lines.map((line) => {
@@ -348,8 +400,8 @@ export function QuestHeatmap({
           </>
         ) : (
           <p className="osrs-quest__heatmap-panel-hint">
-            Click a cell to list the quests behind that skill × {columnMode === "series" ? "storyline" : "difficulty"}.
-            Click a skill or column header for the whole row or column. Click a name to open its neighborhood.
+            Click a cell to see which quests set that skill level. Max needed is the highest requirement in the current
+            filters, including prerequisite quests. Click a name to open its neighborhood.
           </p>
         )}
       </aside>

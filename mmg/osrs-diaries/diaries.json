@@ -1,0 +1,4230 @@
+{
+  "title": "OSRS Achievement Diaries",
+  "source": {
+    "index_page": "Achievement Diary",
+    "region_pages": [
+      "Ardougne Diary",
+      "Desert Diary",
+      "Falador Diary",
+      "Fremennik Diary",
+      "Kandarin Diary",
+      "Karamja Diary",
+      "Kourend & Kebos Diary",
+      "Lumbridge & Draynor Diary",
+      "Morytania Diary",
+      "Varrock Diary",
+      "Western Provinces Diary",
+      "Wilderness Diary"
+    ],
+    "fetched_at": "2026-12-25T00:35:50.126956+00:00",
+    "license": "CC BY-NC-SA 3.0 (oldschool.runescape.wiki)",
+    "index_url": "https://oldschool.runescape.wiki/w/Achievement_Diary"
+  },
+  "regions": [
+    {
+      "id": "ardougne",
+      "label": "Ardougne",
+      "wiki_slug": "Ardougne_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Ardougne_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Thieving",
+              "level": 5,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Biohazard",
+            "Rune Mysteries"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 39,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 51,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 38,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 38,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 36,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 20,
+          "quests": [
+            "Enlightened Journey",
+            "The Hand in the Sand",
+            "Rune Mysteries",
+            "Tower of Life",
+            "Underground Pass"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "Sea Slug"
+          ],
+          "partial": [
+            "Watchtower"
+          ],
+          "other": [],
+          "notes": [
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Crafting: Ultimate Ironmen only need 36 Crafting and do not have to complete The Hand in the Sand"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 56,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 107,
+          "quests": [
+            "Enlightened Journey",
+            "The Hand in the Sand",
+            "File:Ultimate ironman chat badge.png",
+            "Ultimate Ironmen",
+            "Legends' Quest",
+            "Monkey Madness I",
+            "Mourning's End Part II",
+            "Rune Mysteries",
+            "Tower of Life",
+            "Watchtower"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "Sea Slug"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": [
+            "Crafting: To obtain a skills necklace, ironmen need either 72 Crafting and 68 Magic (both boostable), or luck from elite clues",
+            "Fletching: Ironmen require either access to the Ancient Cavern or 59 Fletching for a mith grapple"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 91,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 81,
+              "boostable": false
+            },
+            {
+              "skill": "Fletching",
+              "level": 69,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 94,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 91,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 82,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 107,
+          "quests": [
+            "Desert Treasure I",
+            "Enlightened Journey",
+            "The Hand in the Sand",
+            "File:Ultimate ironman chat badge.png",
+            "Ultimate Ironmen",
+            "Haunted Mine",
+            "Legends' Quest",
+            "Monkey Madness I",
+            "Mourning's End Part II",
+            "Rune Mysteries",
+            "Tower of Life",
+            "Watchtower"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "Sea Slug"
+          ],
+          "partial": [],
+          "other": [
+            "Reach 800,000 Nightmare Zone points (or 400,000 with the hard tier of the Combat Achievements)"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "desert",
+      "label": "Desert",
+      "wiki_slug": "Desert_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Desert_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Hunter",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 21,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [],
+          "started": [
+            "Icthlarin's Little Helper"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 39,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 43,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 35,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Eagles' Peak",
+            "Enakhra's Lament",
+            "The Golem",
+            "Spirits of the Elid"
+          ],
+          "started": [
+            "Icthlarin's Little Helper"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Prayer",
+              "level": 43,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 55,
+              "boostable": false
+            }
+          ],
+          "combat": 85,
+          "quest_points": null,
+          "quests": [
+            "Contact!",
+            "Desert Treasure I",
+            "Dream Mentor",
+            "Eagles' Peak",
+            "Enakhra's Lament",
+            "The Feud",
+            "The Golem",
+            "Spirits of the Elid"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Defeat the Kalphite Queen"
+          ],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 78,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 95,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 94,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Prayer",
+              "level": 85,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 91,
+              "boostable": false
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 55,
+              "boostable": false
+            }
+          ],
+          "combat": 85,
+          "quest_points": null,
+          "quests": [
+            "Contact!",
+            "Desert Treasure I",
+            "Dream Mentor",
+            "Eagles' Peak",
+            "Enakhra's Lament",
+            "The Feud",
+            "The Golem",
+            "Spirits of the Elid"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Defeat the Kalphite Queen and obtain her (tattered) head",
+            "Open the Grand Gold Chest in the final room of Pyramid Plunder"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "falador",
+      "label": "Falador",
+      "wiki_slug": "Falador_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Falador_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 13,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Doric's Quest",
+            "The Knight's Sword"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 23,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 19,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 32,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 13,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 30,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 12,
+          "quests": [
+            "Doric's Quest",
+            "The Knight's Sword",
+            "Recruitment Drive",
+            "Skippy and the Mogres"
+          ],
+          "started": [],
+          "partial": [
+            "Ratcatchers"
+          ],
+          "other": [],
+          "notes": [
+            "Smithing: Ironmen require 47 Farming or the ability to kill gryphons for a watermelon, and either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 19,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 56,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 13,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 58,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 71,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 55,
+          "quests": [
+            "Doric's Quest",
+            "Grim Tales",
+            "Heroes' Quest",
+            "The Knight's Sword",
+            "Skippy and the Mogres",
+            "The Slug Menace"
+          ],
+          "started": [],
+          "partial": [
+            "Ratcatchers"
+          ],
+          "other": [
+            "Access to the Warriors' Guild",
+            "Defeat the Giant Mole",
+            "Acquire a prospector helmet from the Motherlode Mine"
+          ],
+          "notes": [
+            "Attack: You'll need 130 combined levels in Attack and Strength, or level 99 in either, to access the Warriors' Guild",
+            "Smithing: Ironmen require 47 Farming or the ability to kill gryphons for a watermelon, and either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Runecraft: The minimally required Runecraft level is 42 with 3+ Raiments of the Eye pieces, or 56 with less"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 80,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 91,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 81,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 19,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 88,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 13,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 58,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 75,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 55,
+          "quests": [
+            "Doric's Quest",
+            "Grim Tales",
+            "Heroes' Quest",
+            "The Knight's Sword",
+            "Skippy and the Mogres",
+            "The Slug Menace"
+          ],
+          "started": [],
+          "partial": [
+            "Ratcatchers"
+          ],
+          "other": [
+            "Access to the Warriors' Guild",
+            "Defeat the Giant Mole",
+            "Reach the rank of White Knight Master",
+            "Acquire a prospector helmet from the Motherlode Mine",
+            "Completion of all quests, discovery of all music tracks, or level 99 in any skill"
+          ],
+          "notes": [
+            "Attack: You'll need 130 combined levels in Attack and Strength, or level 99 in either, to access the Warriors' Guild",
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Runecraft: The minimally required Runecraft level is 55 with a full set of Raiments of the Eye, 66 with 3 pieces, 77 with 2 pieces, and 88 with less"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fremennik",
+      "label": "Fremennik",
+      "wiki_slug": "Fremennik_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Fremennik_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Crafting",
+              "level": 23,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 11,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 15,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "The Fremennik Trials"
+          ],
+          "started": [
+            "The Giant Dwarf",
+            "Troll Stronghold"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 35,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 35,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Between a Rock...",
+            "Eagles' Peak",
+            "Horror from the Deep"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "The Giant Dwarf",
+            "Troll Stronghold"
+          ],
+          "partial": [
+            "Olaf's Quest"
+          ],
+          "other": [],
+          "notes": []
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 35,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 49,
+              "boostable": false
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 55,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Thieving",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 56,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 55,
+          "quests": [
+            "Between a Rock...",
+            "Eadgar's Ruse",
+            "Eagles' Peak",
+            "Horror from the Deep",
+            "Lunar Diplomacy",
+            "Throne of Miscellania"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "The Giant Dwarf"
+          ],
+          "partial": [
+            "The Fremennik Isles",
+            "Olaf's Quest"
+          ],
+          "other": [],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 80,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 80,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 49,
+              "boostable": false
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Hitpoints",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Hunter",
+              "level": 55,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Runecraft",
+              "level": 82,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 83,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Strength",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Thieving",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 56,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 55,
+          "quests": [
+            "Between a Rock...",
+            "Eadgar's Ruse",
+            "Eagles' Peak",
+            "Horror from the Deep",
+            "Lunar Diplomacy",
+            "Throne of Miscellania"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen",
+            "The Giant Dwarf"
+          ],
+          "partial": [
+            "Olaf's Quest"
+          ],
+          "other": [
+            "Defeat each of the Dagannoth Kings",
+            "Defeat all God Wars Dungeon generals, except Nex"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "kandarin",
+      "label": "Kandarin",
+      "wiki_slug": "Kandarin_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Kandarin_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 13,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 16,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [],
+          "started": [
+            "Elemental Workshop I"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": [
+            "Crafting: Ironmen require either 42 Crafting or completion of Skippy and the Mogres with 32 Slayer for a fishbowl"
+          ]
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 43,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 26,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 46,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 48,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 36,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Alfred Grimhand's Barcrawl",
+            "Waterfall Quest"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Elemental Workshop II"
+          ],
+          "other": [],
+          "notes": [
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Crafting: Ironmen require either 42 Crafting or completion of Skippy and the Mogres with 32 Slayer for a fishbowl"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Cooking",
+              "level": 43,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 26,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 48,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 56,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 60,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 12,
+          "quests": [
+            "Alfred Grimhand's Barcrawl"
+          ],
+          "started": [
+            "Desert Treasure I",
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Elemental Workshop II"
+          ],
+          "other": [
+            "Access to Barbarian Fishing, Firemaking, and Smithing",
+            "Completion of the Knight Waves Training Grounds",
+            "Defeat the Penance Queen and complete Barbarian Assault"
+          ],
+          "notes": [
+            "Crafting: Ironmen require either 42 Crafting or completion of Skippy and the Mogres with 32 Slayer for a fishbowl"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Cooking",
+              "level": 80,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 79,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 76,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 86,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 87,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 60,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 12,
+          "quests": [
+            "Alfred Grimhand's Barcrawl",
+            "Family Crest",
+            "Lunar Diplomacy"
+          ],
+          "started": [
+            "Desert Treasure I",
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Elemental Workshop II"
+          ],
+          "other": [
+            "Access to Barbarian Fishing, Firemaking, Smithing, and Herblore",
+            "Completion of the Knight Waves Training Grounds",
+            "Defeat the Penance Queen and acquire level 5 in all Barbarian Assault roles"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "karamja",
+      "label": "Karamja",
+      "wiki_slug": "Karamja_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Karamja_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 40,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 32,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 27,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 3,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 41,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": 32,
+          "quests": [
+            "The Grand Tree",
+            "Shilo Village"
+          ],
+          "started": [],
+          "partial": [
+            "Dragon Slayer I",
+            "Tai Bwo Wannai Trio"
+          ],
+          "other": [
+            "Reach 100% Tai Bwo Wannai Cleanup favour"
+          ],
+          "notes": []
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 27,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 41,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 44,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": 100,
+          "quest_points": 107,
+          "quests": [
+            "The Grand Tree",
+            "Tai Bwo Wannai Trio"
+          ],
+          "started": [],
+          "partial": [
+            "Legends' Quest"
+          ],
+          "other": [
+            "Defeat a Ket-Zek in the TzHaar Fight Cave on the 31st wave",
+            "Reach 100% Tai Bwo Wannai Cleanup favour"
+          ],
+          "notes": [
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Slayer: You'll need either 50 Slayer and a Combat level of 100, or 99 Slayer"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 87,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 41,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 91,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": 100,
+          "quest_points": 107,
+          "quests": [
+            "The Grand Tree",
+            "Tai Bwo Wannai Trio"
+          ],
+          "started": [],
+          "partial": [
+            "Legends' Quest"
+          ],
+          "other": [
+            "Completion of the TzHaar Fight Cave",
+            "Reach 100% Tai Bwo Wannai Cleanup favour"
+          ],
+          "notes": [
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple",
+            "Slayer: You'll need either 50 Slayer and a Combat level of 100, or 99 Slayer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kourend",
+      "label": "Kourend & Kebos",
+      "wiki_slug": "Kourend_&_Kebos_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Kourend_&_Kebos_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Construction",
+              "level": 25,
+              "boostable": false
+            },
+            {
+              "skill": "Fishing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 12,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 25,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Druidic Ritual"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 43,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 12,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "The Ascent of Arceuus",
+            "The Depths of Despair",
+            "The Forsaken Tower",
+            "The Queen of Thieves",
+            "Tale of the Righteous"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Eagles' Peak"
+          ],
+          "other": [],
+          "notes": []
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 74,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 43,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 62,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 60,
+              "boostable": true
+            }
+          ],
+          "combat": 85,
+          "quest_points": null,
+          "quests": [
+            "The Ascent of Arceuus",
+            "The Depths of Despair",
+            "Dream Mentor",
+            "The Forsaken Tower",
+            "The Queen of Thieves",
+            "Tale of the Righteous"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Eagles' Peak"
+          ],
+          "other": [
+            "Defeat a Lizardman Shaman in the Lizardman Temple"
+          ],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 84,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 82,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 77,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 95,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 16,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 49,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 90,
+              "boostable": true
+            }
+          ],
+          "combat": 85,
+          "quest_points": null,
+          "quests": [
+            "The Ascent of Arceuus",
+            "The Depths of Despair",
+            "Dream Mentor",
+            "The Forsaken Tower",
+            "The Queen of Thieves",
+            "Tale of the Righteous"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [
+            "Eagles' Peak"
+          ],
+          "other": [
+            "Completion of the Chambers of Xeric",
+            "Defeat a Hydra in the Karuulm Slayer Dungeon",
+            "Defeat a Lizardman Shaman in the Lizardman Temple",
+            "Defeat Skotizo"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "lumbridge",
+      "label": "Lumbridge & Draynor",
+      "wiki_slug": "Lumbridge_&_Draynor_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Lumbridge_&_Draynor_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Firemaking",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 7,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 15,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Cook's Assistant",
+            "Rune Mysteries"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 38,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Runecraft",
+              "level": 23,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 18,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 19,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 38,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 36,
+              "boostable": true
+            }
+          ],
+          "combat": 70,
+          "quest_points": null,
+          "quests": [
+            "Animal Magnetism",
+            "Cook's Assistant",
+            "Rune Mysteries"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": [
+            "Smithing: Ironmen require 31 Prayer for Animal Magnetism, and either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 46,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 63,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 52,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Runecraft",
+              "level": 59,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 18,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 19,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 57,
+              "boostable": true
+            }
+          ],
+          "combat": 70,
+          "quest_points": 175,
+          "quests": [
+            "Animal Magnetism",
+            "Another Slice of H.A.M.",
+            "Recipe for Disaster",
+            "Rune Mysteries",
+            "Tears of Guthix"
+          ],
+          "started": [
+            "Fairytale II - Cure a Queen"
+          ],
+          "partial": [],
+          "other": [
+            "Access to the Bones to Peaches spell from the Mage Training Arena"
+          ],
+          "notes": [
+            "Smithing: Ironmen require either access to the Ancient Cavern or 59 Smithing and 59 Fletching for a mith grapple"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Attack",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Cooking",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 65,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Firemaking",
+              "level": 75,
+              "boostable": false
+            },
+            {
+              "skill": "Fishing",
+              "level": 62,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Herblore",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Hitpoints",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Hunter",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Magic",
+              "level": 75,
+              "boostable": false
+            },
+            {
+              "skill": "Mining",
+              "level": 72,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 52,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 76,
+              "boostable": true
+            },
+            {
+              "skill": "Sailing",
+              "level": 65,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 74,
+              "boostable": false
+            },
+            {
+              "skill": "Smithing",
+              "level": 88,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 78,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 75,
+              "boostable": true
+            }
+          ],
+          "combat": 85,
+          "quest_points": null,
+          "quests": [
+            "All quests"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Access to the Bones to Peaches spell from the Mage Training Arena"
+          ],
+          "notes": [
+            "Attack: You'll need 130 combined levels in Attack and Strength, or level 99 in either, to access the Warriors' Guild during While Guthix Sleeps",
+            "Runecraft: The minimum required Runecraft level for the Elite diary tier is 60, but you'll need level 76 (boostable) if you have less than three Raiments of the Eye pieces",
+            "Quest points: all quests",
+            "Total: These skill requirements include the required levels to complete all quests. Ironmen may need even higher levels due to item requirements in certain quests"
+          ]
+        }
+      }
+    },
+    {
+      "id": "morytania",
+      "label": "Morytania",
+      "wiki_slug": "Morytania_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Morytania_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Cooking",
+              "level": 12,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 23,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 15,
+              "boostable": true
+            }
+          ],
+          "combat": 20,
+          "quest_points": null,
+          "quests": [
+            "Nature Spirit"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": [
+            "Farming: Ironmen require 47 Farming or the ability to kill gryphons for a watermelon"
+          ]
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 42,
+              "boostable": false
+            },
+            {
+              "skill": "Cooking",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 45,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 29,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 7,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 47,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 42,
+              "boostable": false
+            },
+            {
+              "skill": "Smithing",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 45,
+              "boostable": true
+            }
+          ],
+          "combat": 20,
+          "quest_points": null,
+          "quests": [
+            "Cabin Fever",
+            "Dwarf Cannon",
+            "Ghosts Ahoy",
+            "Lair of Tarn Razorlor"
+          ],
+          "started": [
+            "In Aid of the Myreque"
+          ],
+          "partial": [],
+          "other": [],
+          "notes": [
+            "Farming: Ironmen require 47 Farming or the ability to kill gryphons for a watermelon"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 71,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 45,
+              "boostable": false
+            },
+            {
+              "skill": "Defence",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 29,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 55,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 58,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": false
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": 20,
+          "quest_points": 12,
+          "quests": [
+            "Desert Treasure I",
+            "Dwarf Cannon",
+            "Ghosts Ahoy",
+            "In Aid of the Myreque",
+            "Lair of Tarn Razorlor"
+          ],
+          "started": [
+            "The Great Brain Robbery"
+          ],
+          "partial": [],
+          "other": [
+            "Completion of the Knight Waves Training Grounds"
+          ],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 71,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 84,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Farming",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 80,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 96,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 29,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 83,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": false
+            },
+            {
+              "skill": "Prayer",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 50,
+              "boostable": false
+            },
+            {
+              "skill": "Strength",
+              "level": 76,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": false
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 55,
+              "boostable": false
+            }
+          ],
+          "combat": 20,
+          "quest_points": 12,
+          "quests": [
+            "Desert Treasure I",
+            "Dwarf Cannon",
+            "Ghosts Ahoy",
+            "In Aid of the Myreque",
+            "Lair of Tarn Razorlor",
+            "Lunar Diplomacy",
+            "Shades of Mort'ton"
+          ],
+          "started": [
+            "The Great Brain Robbery"
+          ],
+          "partial": [],
+          "other": [
+            "Access to Barbarian Fishing",
+            "Completion of the Knight Waves Training Grounds",
+            "Open the Barrows chest while wearing a full Barrows set"
+          ],
+          "notes": [
+            "Attack: You'll either need 70 Ranged to complete Karil's set, or 70 Attack (both unboostable) to complete the set of any of the other Barrows brothers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "varrock",
+      "label": "Varrock",
+      "wiki_slug": "Varrock_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Varrock_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 13,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 8,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 9,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 5,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Rune Mysteries"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Reach 50 kudos with the Varrock Museum"
+          ],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 9,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 25,
+              "boostable": true
+            }
+          ],
+          "combat": 40,
+          "quest_points": 32,
+          "quests": [
+            "The Dig Site",
+            "Enlightened Journey",
+            "Garden of Tranquillity",
+            "Gertrude's Cat",
+            "Rune Mysteries",
+            "A Soul's Bane",
+            "Tree Gnome Village"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Own a Jagex Account, or set up the older RuneScape Authenticator",
+            "Reach 50 kudos with the Varrock Museum"
+          ],
+          "notes": [
+            "Magic: Ironmen require 49 Magic"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 51,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 36,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 66,
+              "boostable": false
+            },
+            {
+              "skill": "Magic",
+              "level": 54,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 9,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 60,
+              "boostable": true
+            }
+          ],
+          "combat": 40,
+          "quest_points": 32,
+          "quests": [
+            "Desert Treasure I",
+            "Enlightened Journey",
+            "Garden of Tranquillity",
+            "Gertrude's Cat",
+            "Rune Mysteries",
+            "A Soul's Bane",
+            "Tree Gnome Village"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Own a Jagex Account, or set up the older RuneScape Authenticator",
+            "Reach 153 kudos with the Varrock Museum"
+          ],
+          "notes": [
+            "Hunter: Ironmen require 69 Hunter to catch a dashing kebbit"
+          ]
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 51,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 95,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 61,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 81,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 86,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Runecraft",
+              "level": 78,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 89,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 60,
+              "boostable": true
+            }
+          ],
+          "combat": 40,
+          "quest_points": 32,
+          "quests": [
+            "Desert Treasure I",
+            "Dream Mentor",
+            "Enlightened Journey",
+            "Garden of Tranquillity",
+            "Gertrude's Cat",
+            "A Soul's Bane",
+            "Tree Gnome Village"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Own a Jagex Account, or set up the older RuneScape Authenticator",
+            "Reach 153 kudos with the Varrock Museum"
+          ],
+          "notes": [
+            "Runecraft: The minimally required Runecraft level is 52 with 2+ Raiments of the Eye pieces, or 78 with less",
+            "Hunter: Ironmen require 69 Hunter to catch a dashing kebbit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "western",
+      "label": "Western Provinces",
+      "wiki_slug": "Western_Provinces_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Western_Provinces_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Cooking",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 9,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 30,
+              "boostable": false
+            }
+          ],
+          "combat": 40,
+          "quest_points": null,
+          "quests": [
+            "Big Chompy Bird Hunting",
+            "Rune Mysteries"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [
+            "Reach 30 chompy or jubbly bird kills"
+          ],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 37,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 5,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 25,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 35,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 46,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 18,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 31,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 46,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 30,
+              "boostable": false
+            },
+            {
+              "skill": "Smithing",
+              "level": 30,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 35,
+              "boostable": true
+            }
+          ],
+          "combat": 70,
+          "quest_points": null,
+          "quests": [
+            "Big Chompy Bird Hunting",
+            "Eagles' Peak",
+            "The Eyes of Glouphrie"
+          ],
+          "started": [],
+          "partial": [
+            "Monkey Madness I",
+            "One Small Favour"
+          ],
+          "other": [
+            "Reach 125 chompy or jubbly bird kills"
+          ],
+          "notes": []
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 56,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 62,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 20,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 18,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 69,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Smithing",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": 100,
+          "quest_points": 100,
+          "quests": [
+            "Eagles' Peak",
+            "The Eyes of Glouphrie",
+            "Recipe for Disaster/Freeing King Awowogei",
+            "Swan Song"
+          ],
+          "started": [
+            "Mourning's End Part I"
+          ],
+          "partial": [],
+          "other": [
+            "Defeat Zulrah",
+            "Reach 300 chompy or jubbly bird kills"
+          ],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Attack",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Construction",
+              "level": 65,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Crafting",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Defence",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Farming",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 62,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 18,
+              "boostable": true
+            },
+            {
+              "skill": "Hitpoints",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 69,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 70,
+              "boostable": true
+            },
+            {
+              "skill": "Prayer",
+              "level": 22,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 70,
+              "boostable": false
+            },
+            {
+              "skill": "Slayer",
+              "level": 93,
+              "boostable": false
+            },
+            {
+              "skill": "Smithing",
+              "level": 45,
+              "boostable": true
+            },
+            {
+              "skill": "Strength",
+              "level": 42,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 50,
+              "boostable": true
+            }
+          ],
+          "combat": 100,
+          "quest_points": 100,
+          "quests": [
+            "Eagles' Peak",
+            "The Eyes of Glouphrie",
+            "Recipe for Disaster/Freeing King Awowogei",
+            "Swan Song"
+          ],
+          "started": [
+            "Mourning's End Part I"
+          ],
+          "partial": [],
+          "other": [
+            "Defeat the Thermonuclear smoke devil",
+            "Defeat Zulrah",
+            "Reach 1,000 chompy or jubbly bird kills",
+            "Acquire and wear any complete void set"
+          ],
+          "notes": []
+        }
+      }
+    },
+    {
+      "id": "wilderness",
+      "label": "Wilderness",
+      "wiki_slug": "Wilderness_Diary",
+      "wiki_url": "https://oldschool.runescape.wiki/w/Wilderness_Diary",
+      "tiers": {
+        "easy": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 15,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 21,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 15,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Enter the Abyss"
+          ],
+          "started": [],
+          "partial": [],
+          "other": [],
+          "notes": []
+        },
+        "medium": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 52,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 60,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 55,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 50,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 61,
+              "boostable": false
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Enter the Abyss"
+          ],
+          "started": [],
+          "partial": [
+            "Between a Rock..."
+          ],
+          "other": [
+            "Access to the Wilderness God Wars Dungeon"
+          ],
+          "notes": [
+            "Strength: You'll need either 60 Strength or 60 Agility for the Wilderness God Wars Dungeon"
+          ]
+        },
+        "hard": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 64,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 53,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 67,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 66,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 55,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 68,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 61,
+              "boostable": false
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Death Plateau",
+            "Enter the Abyss",
+            "Mage Arena I"
+          ],
+          "started": [],
+          "partial": [
+            "Between a Rock..."
+          ],
+          "other": [
+            "Access to at least one of the three god spells",
+            "Access to the Wilderness God Wars Dungeon",
+            "Defeat the Chaos elemental",
+            "Defeat the Crazy archaeologist, Chaos fanatic, and Scorpia"
+          ],
+          "notes": []
+        },
+        "elite": {
+          "skills": [
+            {
+              "skill": "Agility",
+              "level": 64,
+              "boostable": true
+            },
+            {
+              "skill": "Cooking",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Firemaking",
+              "level": 75,
+              "boostable": true
+            },
+            {
+              "skill": "Fishing",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Fletching",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Herblore",
+              "level": 10,
+              "boostable": true
+            },
+            {
+              "skill": "Hunter",
+              "level": 67,
+              "boostable": true
+            },
+            {
+              "skill": "Magic",
+              "level": 96,
+              "boostable": true
+            },
+            {
+              "skill": "Mining",
+              "level": 85,
+              "boostable": true
+            },
+            {
+              "skill": "Ranged",
+              "level": 40,
+              "boostable": true
+            },
+            {
+              "skill": "Slayer",
+              "level": 83,
+              "boostable": true
+            },
+            {
+              "skill": "Smithing",
+              "level": 90,
+              "boostable": true
+            },
+            {
+              "skill": "Thieving",
+              "level": 84,
+              "boostable": true
+            },
+            {
+              "skill": "Woodcutting",
+              "level": 75,
+              "boostable": true
+            }
+          ],
+          "combat": null,
+          "quest_points": null,
+          "quests": [
+            "Death Plateau",
+            "Desert Treasure I",
+            "Enter the Abyss",
+            "Mage Arena I"
+          ],
+          "started": [],
+          "partial": [
+            "Between a Rock..."
+          ],
+          "other": [
+            "Access to at least one of the three god spells",
+            "Access to the Wilderness God Wars Dungeon",
+            "Defeat Callisto/Artio, Venenatis/Spindel, and Vet'ion/Calvar'ion",
+            "Defeat the Chaos elemental",
+            "Defeat the Crazy archaeologist, Chaos fanatic, and Scorpia"
+          ],
+          "notes": []
+        }
+      }
+    }
+  ]
+}

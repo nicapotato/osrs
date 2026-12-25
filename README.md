@@ -13,6 +13,7 @@ Static Old School RuneScape tools. GitHub Pages serves the repo root.
 | `/mmg/c` | Character page (Wise Old Man) |
 | `/quests/` | Quest / skill dependency graph |
 | `/quests/network/` | Full quest force-layout map |
+| `/diaries/` | Achievement diary skill requirements |
 | `/skills/` | Skill unlock timeline (willow at 30, etc.) |
 | `/skills/network/` | Cross-skill method network |
 
@@ -36,7 +37,11 @@ Wiki content is CC BY-NC-SA 3.0.
 
 ## Quest graph
 
-Static graph built from [Module:Questreq/data](https://oldschool.runescape.wiki/w/Module:Questreq/data) and [Quests/List](https://oldschool.runescape.wiki/w/Quests/List). `make build-quest-graph` writes `mmg-app/public/osrs-quests/graph.json`. Wise Old Man overlays skill gates; quest completion is a local checklist (WikiSync is not used).
+Static graph built from [Module:Questreq/data](https://oldschool.runescape.wiki/w/Module:Questreq/data) and [Quests/List](https://oldschool.runescape.wiki/w/Quests/List). Quests missing from Questreq are filled from each page’s Quest details requirements. `make build-quest-graph` writes `mmg-app/public/osrs-quests/graph.json`. Wise Old Man overlays skill gates; quest completion is a local checklist (WikiSync is not used).
+
+## Achievement diaries
+
+Static diary requirements from each regional overview on the OSRS Wiki. `make build-diary-data` writes `mmg-app/public/osrs-diaries/diaries.json`. The `/diaries/` page opens on Elite and reuses the same Wise Old Man gap ranking as the quest skill heatmap.
 
 Wiki content is CC BY-NC-SA 3.0.
 
@@ -57,6 +62,7 @@ Wiki content is CC BY-NC-SA 3.0.
 | `make import-osrs-db` | Download DuckDB + manifest into gitignored `data/osrs-mmg/` |
 | `make download-osrs-skill-icons` | Fetch skill icons into `mmg-app/public/osrs-assets/` |
 | `make build-quest-graph` | Refresh quest `graph.json` from the OSRS Wiki |
+| `make build-diary-data` | Refresh diary `diaries.json` from the OSRS Wiki |
 | `make build-skill-graph` | Refresh skill `graph.json` from the OSRS Wiki |
 
 `make serve` needs **Python 3**. `make dev` / `make build` need **Bun**.
